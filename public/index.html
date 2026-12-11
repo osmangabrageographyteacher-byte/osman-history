@@ -1,0 +1,3474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة مقرر التاريخ التفاعلية | أستاذ عثمان بريمة بشير - ثانوية الجيل التعليمية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          colors: {
+            moe: {
+              dark: '#064e3b',
+              primary: '#047857',
+              emerald: '#10b981',
+              light: '#ecfdf5',
+              gold: '#b45309',
+              goldLight: '#fef3c7',
+              goldAccent: '#d97706',
+              navy: '#0f172a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .cert-frame {
+      background-image: radial-gradient(circle at center, #ffffff 65%, #fffbeb 100%);
+      border: 8px double #b45309;
+      box-shadow: inset 0 0 0 4px #064e3b, 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .font-comfort-lg p, .font-comfort-lg li, .font-comfort-lg label {
+      font-size: 1.05rem !important;
+      line-height: 2 !important;
+    }
+    .high-contrast-mode .bg-white {
+      background-color: #ffffff !important;
+      border-color: #334155 !important;
+    }
+    .high-contrast-mode .text-slate-600, .high-contrast-mode .text-slate-500 {
+      color: #1e293b !important;
+    }
+    @media print {
+      body * { visibility: hidden !important; }
+      #print-area, #print-area * { visibility: visible !important; }
+      #print-area {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 15px !important;
+        background: #ffffff !important;
+        z-index: 99999 !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+      @page { size: auto; margin: 10mm; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Custom Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-4 left-4 right-4 md:right-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Official Header -->
+  <header class="bg-gradient-to-l from-moe-dark via-emerald-900 to-slate-900 text-white shadow-lg no-print">
+    <div class="border-b border-emerald-700/50 bg-black/20">
+      <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs md:text-sm">
+        <div class="flex items-center gap-2 md:gap-3 flex-wrap">
+          <span class="font-bold text-amber-300">المملكة العربية السعودية</span>
+          <span class="text-emerald-400">|</span>
+          <span>وزارة التعليم</span>
+          <span class="text-emerald-400">|</span>
+          <span>إدارة التعليم بمنطقة الرياض</span>
+          <span class="hidden sm:inline text-emerald-400">|</span>
+          <span class="hidden sm:inline font-semibold text-emerald-200">ثانوية الجيل التعليمية</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Cloud Sync Indicator -->
+          <div id="cloud-status-badge" class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-600 px-2.5 py-0.5 rounded-full text-xs font-bold text-amber-300">
+            <span id="cloud-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span id="cloud-status-text">جاري الاتصال بالسحابة...</span>
+          </div>
+          <span id="demo-mode-badge" class="hidden bg-amber-500/20 border border-amber-400/50 text-amber-200 px-2.5 py-0.5 rounded-full text-xs font-bold">
+            بيانات تجريبية للعرض
+          </span>
+          <span class="bg-emerald-800/80 border border-emerald-600/50 px-2.5 py-0.5 rounded-full text-xs text-emerald-100">
+            مقرر التاريخ • نظام المسارات
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Identity Bar -->
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 w-full md:w-auto">
+        <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-black text-xl shadow">ت</div>
+        <div>
+          <h1 class="text-base md:text-xl font-black text-white">منصة مقرر التاريخ التفاعلية</h1>
+          <p class="text-xs text-emerald-200">معلم المادة: <strong class="text-amber-300">أستاذ عثمان بريمة بشير</strong></p>
+        </div>
+      </div>
+
+      <div id="active-student-pill" class="hidden items-center gap-2 bg-white/10 border border-emerald-400/40 px-3.5 py-2 rounded-2xl text-xs">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>الطالب النشط: <strong id="header-student-name" class="text-amber-300"></strong></span>
+        <button type="button" onclick="logoutStudent()" class="mr-2 text-rose-300 hover:text-rose-200 underline font-bold">خروج</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-900/60 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-2 md:px-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 py-2">
+          <button onclick="switchTab('lessons')" id="nav-lessons" class="nav-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all bg-emerald-600 text-white shadow">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            <span>وحدات المقرر</span>
+          </button>
+
+          <button onclick="switchTab('qbank')" id="nav-qbank" class="nav-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-300 hover:bg-white/10">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+            <span>بنك الأسئلة والتقويم</span>
+          </button>
+
+          <button onclick="switchTab('student')" id="nav-student" class="nav-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-300 hover:bg-white/10">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+            <span>بوابة الطالب</span>
+          </button>
+
+          <button onclick="switchTab('teacher')" id="nav-teacher" class="nav-btn flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-300 hover:bg-white/10">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+            <span>لوحة المعلم</span>
+          </button>
+
+          <button onclick="switchTab('certificates')" id="nav-certificates" class="nav-btn col-span-2 sm:col-span-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all text-slate-300 hover:bg-white/10">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+            <span>الشهادات والتميز</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Individual Differences & Reading Comfort Bar -->
+  <div class="bg-emerald-50/90 border-b border-emerald-200/80 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-extrabold text-moe-dark flex items-center gap-1">
+          <span>🎯</span> مسار الفروق الفردية:
+        </span>
+        <button type="button" onclick="setLearningTrack('foundational')" id="track-btn-foundational" class="track-btn px-3 py-1 rounded-full font-bold border transition bg-white text-slate-700 border-slate-300 hover:border-moe-primary">
+          تأسيسي داعم (ملخص + تلميحات)
+        </button>
+        <button type="button" onclick="setLearningTrack('standard')" id="track-btn-standard" class="track-btn px-3 py-1 rounded-full font-bold border transition bg-moe-dark text-white border-moe-dark shadow-sm">
+          متوسط قياسي (متوازن)
+        </button>
+        <button type="button" onclick="setLearningTrack('enrichment')" id="track-btn-enrichment" class="track-btn px-3 py-1 rounded-full font-bold border transition bg-white text-slate-700 border-slate-300 hover:border-amber-500">
+          إثرائي متقدم (+نقاط إضافية)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-bold text-slate-600">راحة القراءة:</span>
+        <button type="button" onclick="toggleFontComfort()" id="btn-font-comfort" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 transition">
+          تكبير الخط
+        </button>
+        <button type="button" onclick="toggleHighContrast()" id="btn-high-contrast" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100 transition">
+          تباين عالٍ
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 pb-24 md:pb-10 no-print">
+
+    <!-- ==================== SECTION 1: ALL 6 UNITS & 37 LESSONS ==================== -->
+    <section id="section-lessons" class="space-y-5">
+      <!-- Active Student Guidance Banner -->
+      <div id="lesson-login-notice" class="bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 font-bold text-lg">!</div>
+          <div class="text-sm text-amber-950">
+            <strong>المزامنة السحابية ورصد التفاعل:</strong> يمكنك تصفح جميع وحدات المقرر الـ 6 بحرية، أو <button onclick="switchTab('student')" class="underline font-bold text-moe-dark">تسجيل الدخول كطالب</button> لمزامنة نقاطك ونتائجك فوراً مع سجل المعلم.
+          </div>
+        </div>
+        <button onclick="switchTab('student')" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl shrink-0 transition">
+          دخول الطالب الآن
+        </button>
+      </div>
+
+      <!-- Top Quick Unit Selector Ribbon -->
+      <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-moe-primary"></span>
+            <h2 class="text-sm md:text-base font-extrabold text-slate-900">اختر الوحدة الدراسية (مقرر التاريخ - نظام المسارات)</h2>
+          </div>
+          <div class="text-xs font-bold text-moe-dark bg-moe-light px-3 py-1 rounded-full border border-emerald-200">
+            الإنجاز الكلي في المقرر: <span id="course-total-progress-text">0 / 37 درساً (0%)</span>
+          </div>
+        </div>
+
+        <div id="units-selector-bar" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sidebar: Active Unit Index & Progress -->
+        <aside class="lg:col-span-4 space-y-4">
+          <!-- Active Unit Progress Card -->
+          <div class="bg-gradient-to-br from-slate-900 via-moe-dark to-emerald-900 text-white rounded-3xl p-5 shadow-md border border-emerald-700/40">
+            <div class="flex items-center justify-between mb-2">
+              <span id="sidebar-unit-badge" class="text-xs font-bold text-amber-300">الوحدة الأولى</span>
+              <span id="unit-progress-percent" class="bg-white/15 px-3 py-1 rounded-full text-sm font-extrabold text-amber-300">0%</span>
+            </div>
+            <h2 id="sidebar-unit-title" class="text-base md:text-lg font-extrabold mb-3">علم التاريخ</h2>
+            <div class="w-full bg-slate-800/90 h-3 rounded-full overflow-hidden mb-3 p-0.5">
+              <div id="unit-progress-bar" class="bg-gradient-to-l from-amber-400 to-emerald-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-xs text-emerald-100 pt-1 border-t border-white/10">
+              <span>الدروس المنجزة: <strong id="unit-completed-lessons" class="text-white">0 / 6</strong></span>
+              <span>نقاط الوحدة: <strong id="unit-earned-points" class="text-amber-300">0 / 150</strong></span>
+            </div>
+          </div>
+
+          <!-- Lessons Navigation List -->
+          <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
+            <h3 id="sidebar-list-heading" class="text-sm font-extrabold text-slate-700 px-2 pb-1 border-b border-slate-100">فهرس دروس الوحدة</h3>
+            <div id="lessons-sidebar-list" class="space-y-2 max-h-[460px] overflow-y-auto pl-1">
+              <!-- Populated via JS -->
+            </div>
+
+            <!-- Final Assessment Card Button -->
+            <div class="pt-2 border-t border-slate-100">
+              <button onclick="openFinalAssessment()" id="btn-final-exam" class="w-full text-right p-3.5 rounded-2xl border-2 border-amber-400/70 bg-gradient-to-l from-amber-50 to-amber-100/60 hover:from-amber-100 hover:to-amber-200/60 transition flex items-center justify-between group">
+                <div>
+                  <span class="text-[11px] font-bold text-amber-800 block">التقويم الختامي للوحدة</span>
+                  <span id="sidebar-exam-title" class="text-sm font-extrabold text-slate-900">تقويم الوحدة الأولى</span>
+                  <span class="text-xs text-slate-600 block">الاختبار الشامل ورصد الدرجة سحابياً</span>
+                </div>
+                <div class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow group-hover:scale-105 transition shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Lesson Content / Interactive Simulation Viewer -->
+        <div class="lg:col-span-8">
+          <div id="lesson-viewer-container" class="bg-white rounded-3xl p-5 md:p-7 shadow-sm border border-slate-200/80">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1.5: BLOOM QUESTION BANK & ADAPTIVE ASSESSMENT ==================== -->
+    <section id="section-qbank" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-5 md:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="text-xs font-extrabold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">تصنيف بلوم السداسي + الفروق الفردية</span>
+            <h2 class="text-lg md:text-xl font-black text-slate-900 mt-1.5">بنك الأسئلة التفاعلي والتقويم الشامل للوحدة</h2>
+            <p class="text-xs text-slate-500">أسئلة متنوعة تغطي (التذكر، الفهم، التطبيق، التحليل، التقويم، الإبداع) مع تنقل سريع وتغذية راجعة فورية.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="qbank-unit-select" onchange="changeQBankUnit(this.value)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold bg-slate-50 focus:border-moe-primary focus:outline-none">
+              <!-- Populated via JS -->
+            </select>
+            <button type="button" onclick="returnToCurrentLesson()" class="bg-moe-light hover:bg-emerald-100 text-moe-dark border border-emerald-300 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              العودة لمحاور الدرس ←
+            </button>
+          </div>
+        </div>
+
+        <!-- Bloom Filter & Quick Stats -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="bloom-filter-bar">
+            <!-- Populated via JS -->
+          </div>
+          <div class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl">
+            المُجاب عليها في هذه الوحدة: <strong id="qbank-answered-count" class="text-moe-dark">0 / 6</strong>
+          </div>
+        </div>
+
+        <!-- Question Numbers Navigator Strip -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <div class="flex items-center justify-between text-[11px] text-slate-500 mb-2">
+            <span class="font-bold text-slate-700">شريط التنقل السريع بين الأسئلة:</span>
+            <div class="flex items-center gap-3">
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></i> مجاب</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></i> مراجعة</span>
+              <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></i> لم يُجب</span>
+            </div>
+          </div>
+          <div id="qbank-numbers-strip" class="flex flex-wrap gap-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="qbank-question-card" class="bg-white rounded-3xl p-5 md:p-7 border border-slate-200 shadow-sm">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: STUDENT PORTAL & PRIVACY ==================== -->
+    <section id="section-student" class="hidden space-y-6">
+      <!-- Login Box -->
+      <div id="student-login-view" class="max-w-lg mx-auto bg-white rounded-3xl p-6 md:p-8 shadow-md border border-slate-200">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-moe-light text-moe-dark mx-auto flex items-center justify-center mb-3 border border-emerald-200">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900">بوابة الطالب السحابية (حماية الخصوصية)</h2>
+          <p class="text-xs md:text-sm text-slate-500 mt-1">
+            يُعرض لكل طالب سجله الخاص وإنجازه في الوحدات الست ودرجاته وشهاداته فقط بعد التحقق من رمزه السري.
+          </p>
+        </div>
+
+        <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">اختر اسمك من قائمة الفصل</label>
+            <select id="student-select-dropdown" required class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm bg-slate-50 focus:bg-white focus:border-moe-primary focus:outline-none">
+              <!-- Populated via JS -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1.5">الرمز السري الخاص بالطالب (PIN)</label>
+            <input type="password" id="student-pin-input" required maxlength="8" placeholder="أدخل الرمز السري (مثال: 1001)" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm bg-slate-50 focus:bg-white focus:border-moe-primary focus:outline-none text-center tracking-widest font-bold" />
+            <p class="text-[11px] text-slate-500 mt-1.5">
+              يحصل كل طالب على رمزه السري من معلم المادة أو مشرف الفصل فقط.
+            </p>
+          </div>
+
+          <button type="submit" class="w-full bg-moe-dark hover:bg-moe-primary text-white font-bold py-3 rounded-xl shadow transition">
+            دخول إلى ملفي الشخصي
+          </button>
+        </form>
+      </div>
+
+      <!-- Student Private Dashboard -->
+      <div id="student-dashboard-view" class="hidden space-y-6">
+        <div class="bg-gradient-to-l from-moe-dark to-emerald-800 text-white rounded-3xl p-6 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-2xl font-black shadow">
+              <span id="stu-avatar-letter">ط</span>
+            </div>
+            <div>
+              <span class="bg-white/15 text-amber-300 text-xs font-bold px-2.5 py-0.5 rounded-full">بطاقة متابعة طالب (متزامنة سحابياً)</span>
+              <h2 id="stu-dash-name" class="text-xl md:text-2xl font-extrabold mt-1">اسم الطالب</h2>
+              <p class="text-xs md:text-sm text-emerald-100 mt-0.5">
+                الفصل: <strong id="stu-dash-class"></strong> • الرقم التعريفي: <strong id="stu-dash-id"></strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 w-full md:w-auto">
+            <button onclick="printStudentReport(currentStudentId)" class="flex-1 md:flex-none bg-white text-moe-dark hover:bg-amber-50 font-bold text-xs md:text-sm px-4 py-2.5 rounded-xl shadow flex items-center justify-center gap-2 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+              <span>طباعة كشف المتابعة الفردي</span>
+            </button>
+            <button onclick="logoutStudent()" class="bg-rose-600/90 hover:bg-rose-600 text-white font-bold text-xs md:text-sm px-4 py-2.5 rounded-xl transition">
+              تسجيل خروج
+            </button>
+          </div>
+        </div>
+
+        <!-- Detailed Grades Breakdown Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">أعمال السنة (الواجبات والمهام)</div>
+            <div class="text-2xl font-black text-moe-dark mt-2"><span id="stu-grade-coursework">0</span> <span class="text-sm font-normal text-slate-400">/ 20</span></div>
+            <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+              <div id="stu-bar-coursework" class="bg-moe-primary h-full rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">المشاركة والتفاعل الصفي والرقمي</div>
+            <div class="text-2xl font-black text-emerald-600 mt-2"><span id="stu-grade-participation">0</span> <span class="text-sm font-normal text-slate-400">/ 20</span></div>
+            <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+              <div id="stu-bar-participation" class="bg-emerald-500 h-full rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs font-bold text-slate-500">الاختبارات وتقويمات الوحدات</div>
+            <div class="text-2xl font-black text-amber-600 mt-2"><span id="stu-grade-exams">0</span> <span class="text-sm font-normal text-slate-400">/ 60</span></div>
+            <div class="w-full bg-slate-100 h-2 rounded-full mt-3 overflow-hidden">
+              <div id="stu-bar-exams" class="bg-amber-500 h-full rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-br from-amber-50 to-amber-100/70 rounded-2xl p-5 border border-amber-300 shadow-sm">
+            <div class="text-xs font-bold text-amber-900">المجموع الكلي والتقدير</div>
+            <div class="flex items-baseline justify-between mt-2">
+              <div class="text-3xl font-black text-slate-900"><span id="stu-grade-total">0</span> <span class="text-sm font-normal text-slate-500">/ 100</span></div>
+              <span id="stu-grade-label" class="bg-moe-dark text-white text-xs font-bold px-2.5 py-1 rounded-lg">ممتاز</span>
+            </div>
+            <div class="text-[11px] text-amber-800 mt-2">الدروس المنجزة: <strong id="stu-interaction-pts">0 / 37</strong></div>
+        </div>
+      </div>
+
+      <!-- Bloom Diagnostic Performance Card (Student) -->
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-moe-primary"></span>
+              مؤشر الأداء التشخيصي حسب مستويات بلوم الستة
+            </h3>
+            <p class="text-xs text-slate-500">يُظهر مدى إتقانك للمهارات الدنيا (التذكر والفهم) والمهارات العليا (التطبيق، التحليل، التقويم، الإبداع).</p>
+          </div>
+          <span id="stu-bloom-insight-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-moe-light text-moe-dark border border-emerald-200">جاهز للتشخيص</span>
+        </div>
+        <div id="stu-bloom-breakdown-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Student Progress Across All 6 Units -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+          <h3 class="text-base font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-moe-primary"></span>
+            تفصيل إنجاز الطالب في وحدات المقرر الست
+          </h3>
+          <div id="stu-units-progress-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Badges & Teacher Notes -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="text-base font-extrabold text-slate-800 mb-4 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              أوسمة التميز والتحفيز المكتسبة
+            </h3>
+            <div id="stu-badges-container" class="grid grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-moe-primary"></span>
+                ملاحظات وتوجيهات معلم المادة
+              </h3>
+              <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-sm text-slate-700 leading-relaxed" id="stu-teacher-note">
+                لا توجد ملاحظات مسجلة حالياً.
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <span>معلم المادة: <strong>أستاذ عثمان بريمة بشير</strong></span>
+              <button onclick="openCertificateForStudent(currentStudentId)" class="text-moe-dark font-bold hover:underline">عرض شهادات التقدير ←</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: TEACHER DASHBOARD ==================== -->
+    <section id="section-teacher" class="hidden space-y-6">
+      <div id="teacher-lock-view" class="max-w-md mx-auto bg-white rounded-3xl p-6 md:p-8 shadow-md border border-slate-200 text-center">
+        <div class="w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 mx-auto flex items-center justify-center mb-4 shadow">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+        </div>
+        <h2 class="text-xl font-extrabold text-slate-900">لوحة تحكم المعلم السحابية</h2>
+        <p class="text-xs text-slate-500 mt-1 mb-5">
+          منطقة محمية لإدارة الطلاب ومزامنة درجات أعمال السنة والمشاركة والاختبارات لحظياً.
+        </p>
+        <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
+          <input type="password" id="teacher-pin-input" required maxlength="10" placeholder="أدخل رمز مرور المعلم (الافتراضي: 1234)" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-center text-base font-bold tracking-widest focus:border-moe-dark focus:outline-none" />
+          <button type="submit" class="w-full bg-slate-900 hover:bg-moe-dark text-white font-bold py-3 rounded-xl transition shadow">
+            فتح لوحة المعلم
+          </button>
+        </form>
+      </div>
+
+      <div id="teacher-panel-view" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg md:text-xl font-extrabold text-slate-900">إدارة الفصول وسجل الدرجات والمزامنة السحابية</h2>
+            <p class="text-xs text-slate-500">تُحفظ جميع التعديلات وتُزامن لحظياً في السحابة مع نسخة احتياطية محلية.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="loadDemoData()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              تعبئة بيانات تجريبية للعرض المدرسي
+            </button>
+            <button onclick="printClassReport()" class="bg-moe-dark hover:bg-moe-primary text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+              طباعة كشف الفصل الكامل
+            </button>
+            <button onclick="exportDataJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+              تصدير JSON
+            </button>
+            <button onclick="exportDataCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl transition">
+              تصدير Excel/CSV
+            </button>
+            <label class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+              استيراد JSON
+              <input type="file" accept=".json" onchange="importDataJSON(event)" class="hidden" />
+            </label>
+            <button onclick="lockTeacherPanel()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2 rounded-xl transition">
+              قفل اللوحة
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-800 mb-3 pb-2 border-b border-slate-100">إضافة طالب جديد</h3>
+            <form onsubmit="addSingleStudent(event)" class="space-y-3">
+              <input type="text" id="new-stu-name" required placeholder="اسم الطالب الرباعي" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-moe-primary focus:outline-none" />
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="new-stu-class" required placeholder="الفصل (مثال: 1/ث)" value="أول ثانوي - أ" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-moe-primary focus:outline-none" />
+                <input type="text" id="new-stu-id" required placeholder="الرقم التعريفي" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-moe-primary focus:outline-none" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input type="text" id="new-stu-pin" required placeholder="الرمز السري (PIN)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-moe-primary focus:outline-none" />
+                <button type="submit" class="bg-moe-dark hover:bg-moe-primary text-white text-xs font-bold rounded-xl py-2 transition">
+                  + إضافة ومزامنة
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm">
+            <h3 class="text-sm font-extrabold text-slate-800 mb-3 pb-2 border-b border-slate-100">تسجيل قائمة فصل دفعة واحدة</h3>
+            <textarea id="bulk-students-text" rows="3" placeholder="ألصق أسماء الطلاب هنا (كل اسم في سطر مستقل)..." class="w-full rounded-xl border border-slate-300 p-2.5 text-xs focus:border-moe-primary focus:outline-none mb-2"></textarea>
+            <div class="flex items-center gap-2">
+              <input type="text" id="bulk-students-class" value="أول ثانوي - أ" placeholder="اسم الفصل" class="w-1/2 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+              <button onclick="addBulkStudents()" class="w-1/2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold py-2 rounded-xl transition">
+                تسجيل القائمة وتوليد رموز
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="text-sm font-extrabold text-slate-800 mb-3 pb-2 border-b border-slate-100">إعدادات الأمان والخصوصية</h3>
+              <div class="flex items-center gap-2 mb-3">
+                <input type="text" id="update-teacher-pin" placeholder="رمز المعلم الجديد" class="w-2/3 rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+                <button onclick="changeTeacherPin()" class="w-1/3 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold py-2 rounded-xl transition">
+                  تحديث الرمز
+                </button>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs text-slate-500">إعادة ضبط المنصة:</span>
+              <button onclick="confirmClearAllData()" id="btn-clear-data" class="text-xs font-bold text-rose-600 hover:text-rose-800 underline">
+                مسح جميع البيانات والبدء من الصفر
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">سجل رصد درجات أعمال السنة والمشاركة والاختبارات</h3>
+              <p class="text-xs text-slate-500">عدّل أي درجة مباشرة وسيتم تحديث السحابة والمجموع والأوسمة لحظياً.</p>
+            </div>
+            <input type="text" id="teacher-search-student" oninput="renderTeacherTable()" placeholder="بحث باسم الطالب أو الفصل..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs w-full sm:w-64 focus:border-moe-primary focus:outline-none" />
+          </div>
+
+          <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold text-slate-600">
+                <th class="py-3 px-3">الطالب والفصل</th>
+                <th class="py-3 px-2 text-center">الرمز السري</th>
+                <th class="py-3 px-2 text-center">إنجاز الدروس</th>
+                <th class="py-3 px-2 text-center">تشخيص بلوم<br><span class="text-slate-400 font-normal">(دنيا / عليا)</span></th>
+                <th class="py-3 px-2 text-center">أعمال السنة<br><span class="text-slate-400 font-normal">(من 20)</span></th>
+                <th class="py-3 px-2 text-center">المشاركة والتفاعل<br><span class="text-slate-400 font-normal">(من 20)</span></th>
+                <th class="py-3 px-2 text-center">الاختبارات<br><span class="text-slate-400 font-normal">(من 60)</span></th>
+                <th class="py-3 px-2 text-center">المجموع<br><span class="text-slate-400 font-normal">(100)</span></th>
+                <th class="py-3 px-3">ملاحظات المعلم</th>
+                <th class="py-3 px-3 text-center">إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="teacher-students-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: CERTIFICATES & MOTIVATION ==================== -->
+    <section id="section-certificates" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-lg font-extrabold text-slate-900">منظومة الأوسمة والتحفيز الرقمي</h2>
+          <p class="text-xs text-slate-500">تُمنح الأوسمة تلقائياً بناءً على تفاعل الطالب في وحدات المقرر ودرجاته.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-moe-dark text-amber-300 flex items-center justify-center font-black text-xl shrink-0">★</div>
+            <div>
+              <h4 class="text-sm font-extrabold text-moe-dark">سفير التاريخ الوطني</h4>
+              <p class="text-[11px] text-slate-600">إتمام 15 درساً فأكثر في المقرر</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black text-xl shrink-0">⚡</div>
+            <div>
+              <h4 class="text-sm font-extrabold text-amber-900">شعلة التفاعل الرقمي</h4>
+              <p class="text-[11px] text-slate-600">تحقيق 18/20 فأكثر في المشاركة والتفاعل</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-sky-700 text-white flex items-center justify-center font-black text-xl shrink-0">🏅</div>
+            <div>
+              <h4 class="text-sm font-extrabold text-sky-900">فارس أعمال السنة</h4>
+              <p class="text-[11px] text-slate-600">الالتزام التام بالواجبات والمهام الأدائية</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-purple-800 text-amber-300 flex items-center justify-center font-black text-xl shrink-0">👑</div>
+            <div>
+              <h4 class="text-sm font-extrabold text-purple-900">متفوق الاختبارات</h4>
+              <p class="text-[11px] text-slate-600">الحصول على 90% فأكثر في المجموع الكلي</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4 h-fit">
+          <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-2">مُنشئ شهادات التقدير الفورية</h3>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اختر الطالب المكرم</label>
+            <select id="cert-student-select" onchange="updateCertificatePreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs bg-slate-50 focus:bg-white focus:border-moe-primary focus:outline-none"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">نوع الشهادة / عنوان التكريم</label>
+            <select id="cert-type-select" onchange="updateCertificatePreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs bg-slate-50 focus:bg-white focus:border-moe-primary focus:outline-none">
+              <option value="شهادة شكر وتفوق في مقرر التاريخ">شهادة شكر وتفوق في مقرر التاريخ</option>
+              <option value="شهادة إتقان وحدات التاريخ الوطني بامتياز">شهادة إتقان وحدات التاريخ الوطني بامتياز</option>
+              <option value="شهادة التميز في المشاركة والتفاعل الرقمي">شهادة التميز في المشاركة والتفاعل الرقمي</option>
+              <option value="شهادة الانضباط والتميز في أعمال السنة">شهادة الانضباط والتميز في أعمال السنة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">عبارة التهنئة والتقدير</label>
+            <textarea id="cert-custom-text" oninput="updateCertificatePreview()" rows="3" class="w-full rounded-xl border border-slate-300 p-2.5 text-xs focus:border-moe-primary focus:outline-none">نظير تفوقه العلمي وتفاعله المتميز في وحدات مقرر التاريخ (نظام المسارات) عبر منصة التعلم التفاعلي، متمنين له دوام التوفيق والنجاح.</textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ الإصدار</label>
+            <input type="text" id="cert-date-input" oninput="updateCertificatePreview()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+
+          <button onclick="printCertificate()" class="w-full bg-gradient-to-l from-moe-dark to-emerald-700 hover:from-emerald-900 hover:to-emerald-800 text-white font-bold py-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+            <span>طباعة الشهادة / حفظ PDF</span>
+          </button>
+        </div>
+
+        <div class="lg:col-span-8">
+          <div id="certificate-preview-wrapper" class="cert-frame rounded-2xl p-6 md:p-10 text-center relative overflow-hidden">
+            <div class="w-12 h-12 border-t-4 border-r-4 border-amber-600 absolute top-3 right-3 rounded-tr-lg"></div>
+            <div class="w-12 h-12 border-t-4 border-l-4 border-amber-600 absolute top-3 left-3 rounded-tl-lg"></div>
+            <div class="w-12 h-12 border-b-4 border-r-4 border-amber-600 absolute bottom-3 right-3 rounded-br-lg"></div>
+            <div class="w-12 h-12 border-b-4 border-l-4 border-amber-600 absolute bottom-3 left-3 rounded-bl-lg"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-700 border-b border-amber-300/70 pb-4 mb-6">
+              <div class="text-center sm:text-right font-bold leading-relaxed">
+                <div>المملكة العربية السعودية</div>
+                <div class="text-moe-dark">وزارة التعليم</div>
+                <div>إدارة التعليم بمنطقة الرياض</div>
+              </div>
+              <div class="w-14 h-14 rounded-full bg-moe-dark text-amber-300 border-2 border-amber-500 flex items-center justify-center shadow">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+              </div>
+              <div class="text-center sm:text-left font-bold leading-relaxed">
+                <div class="text-moe-dark">ثانوية الجيل التعليمية</div>
+                <div>المرحلة الثانوية (نظام المسارات)</div>
+                <div>منصة مقرر التاريخ التفاعلية</div>
+              </div>
+            </div>
+
+            <div class="inline-block bg-gradient-to-l from-moe-dark to-emerald-800 text-amber-300 px-8 py-2 rounded-full text-xl md:text-2xl font-certificate font-bold shadow-sm mb-4">
+              <span id="cert-prev-title">شهادة شكر وتفوق في مقرر التاريخ</span>
+            </div>
+
+            <p class="text-sm md:text-base text-slate-600 mb-2">تتقدم إدارة ثانوية الجيل التعليمية ومعلم المادة بالتهنئة والتقدير للطالب:</p>
+
+            <div class="my-4 py-2 px-4 bg-amber-50/80 border-y border-amber-300 inline-block min-w-[260px]">
+              <h2 id="cert-prev-student" class="text-2xl md:text-3xl font-extrabold text-moe-dark">اسم الطالب</h2>
+              <p id="cert-prev-class" class="text-xs text-slate-500 mt-1">الصف: أول ثانوي - أ</p>
+            </div>
+
+            <p id="cert-prev-body" class="max-w-xl mx-auto text-sm md:text-base text-slate-700 leading-relaxed my-4">
+              نظير تفوقه العلمي وتفاعله المتميز في وحدات مقرر التاريخ (نظام المسارات) عبر منصة التعلم التفاعلي، متمنين له دوام التوفيق والنجاح.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 pt-6 mt-6 border-t border-amber-300/70 text-xs md:text-sm">
+              <div>
+                <div class="text-slate-500 mb-1">تاريخ الإصدار</div>
+                <div id="cert-prev-date" class="font-bold text-slate-800">1448/06/01 هـ</div>
+              </div>
+              <div>
+                <div class="text-slate-500 mb-1">معلم المادة</div>
+                <div class="font-extrabold text-moe-dark text-base">أستاذ عثمان بريمة بشير</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden Printable Container -->
+  <div id="print-area" class="hidden"></div>
+
+  <!-- Smart Fixed Bottom Navigation Bar (Mobile & Quick Access) -->
+  <div class="fixed bottom-0 inset-x-0 bg-slate-900/95 backdrop-blur-md border-t border-emerald-700/50 text-white z-40 no-print shadow-2xl">
+    <div class="max-w-4xl mx-auto px-2 py-1.5 grid grid-cols-5 gap-1 text-[10px] sm:text-xs font-bold">
+      <button type="button" onclick="switchTab('lessons')" id="bottom-nav-lessons" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl bg-emerald-700 text-amber-300 transition">
+        <span>📚</span>
+        <span>الدروس</span>
+      </button>
+      <button type="button" onclick="switchTab('qbank')" id="bottom-nav-qbank" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:bg-white/10 transition">
+        <span>🧠</span>
+        <span>بنك الأسئلة</span>
+      </button>
+      <button type="button" onclick="switchTab('student')" id="bottom-nav-student" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:bg-white/10 transition">
+        <span>🎓</span>
+        <span>الطالب</span>
+      </button>
+      <button type="button" onclick="switchTab('teacher')" id="bottom-nav-teacher" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:bg-white/10 transition">
+        <span>📋</span>
+        <span>المعلم</span>
+      </button>
+      <button type="button" onclick="switchTab('certificates')" id="bottom-nav-certificates" class="bottom-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:bg-white/10 transition">
+        <span>🏆</span>
+        <span>الشهادات</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-4 mt-8 border-t border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
+      <div>
+        منصة مقرر التاريخ التفاعلية • <strong class="text-slate-200">ثانوية الجيل التعليمية</strong> (إدارة التعليم بمنطقة الرياض)
+      </div>
+      <div>
+        إعداد وتنفيذ معلم المادة: <strong class="text-amber-400">أستاذ عثمان بريمة بشير</strong>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CURRICULUM DATA (ALL 6 UNITS & 37 LESSONS) ==================== -->
+  <script>
+    const COURSE_UNITS = [
+      {
+        unitId: 1,
+        shortTitle: 'الوحدة الأولى',
+        title: 'الوحدة الأولى: علم التاريخ',
+        examTitle: 'تقويم الوحدة الأولى: علم التاريخ',
+        lessons: [
+          {
+            id: 1,
+            badge: 'الدرس الأول',
+            title: 'مفهوم التاريخ ومصادره',
+            info: [
+              { title: 'مفهوم التاريخ لغة واصطلاحاً', text: 'التاريخ في اللغة هو الإعلام بالوقت وتحديد الزمن، واصطلاحاً هو تدوين الأحداث والوقائع البشرية الماضية وتحليلها وتفسيرها لفهم الحاضر واستشراف المستقبل.' },
+              { title: 'المصادر الأولية (الأصلية)', text: 'هي التي عاصرت الحدث أو كُتبت قريباً منه مثل: النقوش، الوثائق والمعاهدات، العملات والمسكوكات، الآثار المادية، وكتب المؤرخين المعاصرين.' },
+              { title: 'المصادر الثانوية (المراجع)', text: 'هي الدراسات والأبحاث والكتب الحديثة التي اعتمدت في تأليفها على المصادر الأولية لتحليل الأحداث أو تلخيصها.' }
+            ],
+            achievements: [
+              { title: 'حفظ ذاكرة الأمم والحضارات', text: 'نقل الخبرات الإنسانية والمنجزات الحضارية عبر الأجيال ومنع اندثارها.' },
+              { title: 'تفسير الحاضر واستشراف المستقبل', text: 'فهم جذور القضايا المعاصرة والاستفادة من سنن الله في المجتمعات والدول.' }
+            ],
+            traits: [
+              { title: 'الموضوعية والأمانة العلمية', text: 'الالتزام بالحياد عند فحص الروايات التاريخية وعدم الانسياق وراء الشائعات.' },
+              { title: 'التثبت والنقد', text: 'التمييز الدقيق بين الرواية الموثقة بالمصدر الأولي وبين الرواية المرسلة.' }
+            ],
+            notes: [
+              'المصدر الأولي هو الأقوى والأوثق في البحث التاريخي لأنه معاصر للحدث.',
+              'العملات والنقوش والوثائق الرسمية تُصنف دائماً ضمن المصادر الأولية.'
+            ],
+            quiz: {
+              q: 'أي مما يلي يُعد من المصادر الأولية لدراسة التاريخ؟',
+              options: ['الموسوعات الحديثة', 'النقوش والعملات الأثرية المعاصرة للحدث', 'الكتب المدرسية', 'المقالات الصحفية المعاصرة'],
+              answer: 1
+            }
+          },
+          {
+            id: 2,
+            badge: 'الدرس الثاني',
+            title: 'نشأة التدوين التاريخي عند المسلمين',
+            info: [
+              { title: 'بواكير التدوين (السيرة والمغازي)', text: 'ارتبطت نشأة التدوين التاريخي عند المسلمين بالقرآن الكريم والحديث النبوي، فبدأ بتدوين السيرة النبوية والمغازي على يد رواد مثل عروة بن الزبير وابن شهاب الزهري.' },
+              { title: 'تطور الكتابة التاريخية', text: 'توسع التدوين مع اتساع الفتوحات الإسلامية ليشمل كتب الأنساب، والطبقات، والفتوح، والتاريخ الحولي العام.' }
+            ],
+            achievements: [
+              { title: 'تأسيس علم الإسناد في التاريخ', text: 'نقل المسلمون دقة الإسناد من علم الحديث إلى التدوين التاريخي لتوثيق الروايات.' },
+              { title: 'تدوين التاريخ العالمي', text: 'لم يقتصر المسلمون على تاريخهم بل دونوا تاريخ الأمم السابقة والحضارات المجاورة.' }
+            ],
+            traits: [
+              { title: 'الدقة المتناهية والأمانة', text: 'نسبة كل خبر إلى قائله وسلسلة رواته دون تحريف.' },
+              { title: 'الموسوعية والشمول', text: 'إتقان علوم اللغة والأنساب والجغرافيا إلى جانب التاريخ.' }
+            ],
+            notes: [
+              'السيرة النبوية والمغازي هما النواة الأولى للتدوين التاريخي عند المسلمين.',
+              'عروة بن الزبير ومحمد بن إسحاق من أبرز رواد تدوين المغازي والسيرة.'
+            ],
+            quiz: {
+              q: 'ما المجال الذي بدأت به نشأة التدوين التاريخي عند المسلمين؟',
+              options: ['تاريخ أوروبا', 'السيرة النبوية والمغازي', 'تاريخ الجغرافيا البحرية', 'تاريخ الفلك'],
+              answer: 1
+            }
+          },
+          {
+            id: 3,
+            badge: 'الدرس الثالث',
+            title: 'نماذج مختارة من مؤلفات المؤرخين المسلمين',
+            info: [
+              { title: 'تاريخ الرسل والملوك (للطبري)', text: 'ألفه الإمام محمد بن جرير الطبري، واعتمد فيه على الترتيب الحولي (سنة بعد سنة) مع ذكر الأسانيد.' },
+              { title: 'الكامل في التاريخ (لابن الأثير)', text: 'جمع فيه ابن الأثير الأحداث بأسلوب سردي مترابط يجمع القصة الواحدة في سياق متكامل دون تكرار الأسانيد.' },
+              { title: 'مقدمة ابن خلدون (كتاب العبر)', text: 'وضع فيها عبدالرحمن بن خلدون أسس علم العمران البشري وفلسفة التاريخ وقوانين قيام الدول وسقوطها.' }
+            ],
+            achievements: [
+              { title: 'ابتكار فلسفة التاريخ (ابن خلدون)', text: 'الانتقال بالتاريخ من مجرد سرد الأخبار إلى تعليل الأحداث وتحليل أسبابها.' },
+              { title: 'التوثيق الشامل للأحداث', text: 'حفظ قرون طويلة من تاريخ الإنسانية في موسوعات ضخمة موثوقة.' }
+            ],
+            traits: [
+              { title: 'العمق التحليلي', text: 'القدرة على ربط الأسباب بالنتائج واستخلاص العبر.' },
+              { title: 'الصبر والجلد العلمي', text: 'الرحلة في طلب العلم وجمع الروايات من مختلف الأقاليم.' }
+            ],
+            notes: [
+              'ابن خلدون هو مؤسس علم العمران البشري (علم الاجتماع) وصاحب المقدمة الشهيرة.',
+              'الطبري اشتهر بالمنهج الحولي المسند في كتابه (تاريخ الرسل والملوك).'
+            ],
+            quiz: {
+              q: 'من المؤرخ المسلم الذي وضع أسس فلسفة التاريخ وعلم العمران البشري في مقدمته الشهيرة؟',
+              options: ['الطبري', 'ابن الأثير', 'ابن خلدون', 'المسعودي'],
+              answer: 2
+            }
+          },
+          {
+            id: 4,
+            badge: 'الدرس الرابع',
+            title: 'منهج تدوين التاريخ عند المسلمين',
+            info: [
+              { title: 'التدوين الحولي (حسب السنين)', text: 'ترتيب الأحداث التاريخية سنة فسنة، ومن أشهر أعلامه الإمام الطبري.' },
+              { title: 'التدوين حسب الموضوعات والطبقات', text: 'تخصيص المؤلفات لموضوع معين كالفتوح (البلاذري) أو تراجم الرجال وطبقاتهم (ابن سعد).' }
+            ],
+            achievements: [
+              { title: 'تنوع مدارس التدوين', text: 'ابتكار مناهج متعددة تناسب طبيعة المادة التاريخية وتسهل الرجوع للمعلومة.' },
+              { title: 'تطوير علم الجرح والتعديل', text: 'تطبيق معايير دقيقة لنقد الرواة والتحقق من عدالتهم وضبطهم.' }
+            ],
+            traits: [
+              { title: 'التنظيم المنهجي', text: 'ترتيب المادة التاريخية وفق معايير زمنية أو موضوعية واضحة.' },
+              { title: 'النزاهة الفكرية', text: 'عرض الروايات المختلفة للحدث الواحد ليتمكن القارئ من المقارنة.' }
+            ],
+            notes: [
+              'التاريخ الحولي يعني: ترتيب الحوادث وفق تسلسل السنوات الهجرية سنة بعد سنة.'
+            ],
+            quiz: {
+              q: 'ماذا يُقصد بالمنهج الحولي في تدوين التاريخ عند المسلمين؟',
+              options: ['ترتيب الأحداث حسب الحروف الأبجدية', 'ترتيب الأحداث سنة بعد سنة', 'ترتيب الأحداث حسب المدن', 'ترتيب الأحداث حسب الأنساب'],
+              answer: 1
+            }
+          },
+          {
+            id: 5,
+            badge: 'الدرس الخامس',
+            title: 'مهارات التفكير في التاريخ',
+            info: [
+              { title: 'التسلسل الزمني (التحقيب)', text: 'فهم ترتيب الأحداث عبر الزمن والربط بين العصور التاريخية.' },
+              { title: 'السبب والنتيجة والتغيير والاستمرارية', text: 'تحليل العوامل التي أدت إلى وقوع الحدث ونتائجه، ومعرفة ما تغير وما بقي مستمراً عبر الزمن.' },
+              { title: 'التفسير التاريخي ونقد الرواية', text: 'فحص الأدلة ومقارنة وجهات النظر للوصول إلى استنتاجات منطقية.' }
+            ],
+            achievements: [
+              { title: 'تنمية التفكير الناقد', text: 'حماية المتعلم من التضليل والمعلومات المغلوطة عبر مهارات الفحص والتحليل.' },
+              { title: 'بناء الرؤية الشمولية', text: 'ربط الأحداث المحلية بالسياق الإقليمي والعالمي.' }
+            ],
+            traits: [
+              { title: 'التحليل والاستنتاج', text: 'عدم الاكتفاء بالحفظ بل البحث عن (لماذا) و(كيف) وقع الحدث.' },
+              { title: 'المرونة الذهنية', text: 'فهم السياق التاريخي لكل عصر دون إسقاطات خاطئة.' }
+            ],
+            notes: [
+              'من أبرز مهارات التفكير التاريخي: فهم السبب والنتيجة، والتسلسل الزمني، ونقد المصادر.'
+            ],
+            quiz: {
+              q: 'أي المهارات الآتية تساعد المؤرخ على معرفة العوامل التي أدت لقيام دولة وما ترتب عليها؟',
+              options: ['السبب والنتيجة', 'الرسم الهندسي', 'الترجمة الفورية', 'الإحصاء الجغرافي'],
+              answer: 0
+            }
+          },
+          {
+            id: 6,
+            badge: 'الدرس السادس',
+            title: 'مصادر التاريخ الوطني',
+            info: [
+              { title: 'دارة الملك عبدالعزيز', text: 'المؤسسة الوطنية الرائدة المتخصصة في خدمة تاريخ المملكة العربية السعودية وجغرافيتها وآدابها وتراثها.' },
+              { title: 'المركز الوطني للوثائق والمحفوظات', text: 'الجهة المسؤولة عن حفظ الوثائق الرسمية للدولة وتنظيمها وإتاحتها للباحثين.' },
+              { title: 'مؤرخو التاريخ الوطني والرحالة', text: 'مؤلفات مؤرخي نجد والحجاز مثل ابن غنام وابن بشر، إضافة إلى الوثائق المحلية والروايات الشفهية الموثقة.' }
+            ],
+            achievements: [
+              { title: 'حفظ الذاكرة الوطنية السعودية', text: 'جمع ملايين الوثائق والمخطوطات والصور التاريخية ورقمنتها.' },
+              { title: 'دعم البحث العلمي الوطني', text: 'إصدار الموسوعات والأطالس التاريخية التي توثق مسيرة الدولة السعودية.' }
+            ],
+            traits: [
+              { title: 'الموثوقية والأصالة', text: 'الاعتماد على الوثائق الرسمية والروايات المعاصرة للأحداث.' },
+              { title: 'الاعتزاز بالهوية', text: 'توظيف المصادر الوطنية لتعزيز الانتماء والوعي التاريخي.' }
+            ],
+            notes: [
+              'تُعد (دارة الملك عبدالعزيز) المرجع العلمي الأول لمصادر التاريخ الوطني السعودي.',
+              'الشيخ حسين بن غنام والشيخ عثمان بن بشر من أشهر مؤرخي الدولة السعودية الأولى.'
+            ],
+            quiz: {
+              q: 'ما المؤسسة الوطنية المعنية بجمع وتوثيق مصادر تاريخ المملكة العربية السعودية وخدمته؟',
+              options: ['دارة الملك عبدالعزيز', 'هيئة الطيران المدني', 'مؤسسة النقد', 'هيئة المواصفات'],
+              answer: 0
+            }
+          }
+        ],
+        finalExam: [
+          { q: '1. الوثائق والمعاهدات والنقوش المعاصرة للحدث تُعد من:', options: ['المصادر الأولية', 'المصادر الثانوية', 'الروايات الأدبية', 'المعاجم اللغوية'], answer: 0 },
+          { q: '2. اشتهر الإمام الطبري في كتابه (تاريخ الرسل والملوك) بالمنهج:', options: ['الحولي (حسب السنين)', 'الجغرافي', 'الأبجدي', 'الفلسفي'], answer: 0 },
+          { q: '3. الجهة الوطنية الرائدة في خدمة تاريخ المملكة العربية السعودية ومصادره هي:', options: ['دارة الملك عبدالعزيز', 'هيئة السياحة', 'المركز الوطني للأرصاد', 'هيئة الترفيه'], answer: 0 }
+        ]
+      },
+      {
+        unitId: 2,
+        shortTitle: 'الوحدة الثانية',
+        title: 'الوحدة الثانية: المملكة العربية السعودية - العمق الحضاري',
+        examTitle: 'تقويم الوحدة الثانية: العمق الحضاري',
+        lessons: [
+          {
+            id: 7,
+            badge: 'الدرس السابع',
+            title: 'الموقع',
+            info: [
+              { title: 'الموقع الجغرافي الاستراتيجي', text: 'تقع المملكة العربية السعودية في قلب العالم القديم، وتربط بين قارات آسيا وأوروبا وأفريقيا، وتطل على البحر الأحمر غرباً والخليج العربي شرقاً.' },
+              { title: 'أهمية الموقع الحضارية والاقتصادية', text: 'مثلت أرض المملكة معبراً رئيسياً للقوافل التجارية وطرق البخور والحرير منذ أقدم العصور.' }
+            ],
+            achievements: [
+              { title: 'حلقة وصل حضارية عالمية', text: 'التقاء الحضارات الإنسانية وتبادل العلوم والتجارة عبر طرق القوافل.' },
+              { title: 'التحكم في أهم الممرات المائية', text: 'الإطلال على واجهتين بحريتين حيويتين للتجارة الدولية.' }
+            ],
+            traits: [
+              { title: 'المركزية والمحورية', text: 'توسط العالم الإسلامي واحتضان قبلة المسلمين.' },
+              { title: 'التنوع البيئي والتضاريسي', text: 'تنوع السهول والهضاب والجبال والسواحل مما أثرى الاستيطان البشري.' }
+            ],
+            notes: [
+              'الموقع المتوسط للمملكة جعلها همزة وصل بين ثلاث قارات: آسيا، أفريقيا، وأوروبا.'
+            ],
+            quiz: {
+              q: 'تربط المملكة العربية السعودية بحكم موقعها الجغرافي بين ثلاث قارات هي:', options: ['آسيا وأوروبا وأفريقيا', 'آسيا وأمريكا وأستراليا', 'أوروبا وأمريكا الجنوبية وآسيا', 'أفريقيا وأستراليا وأوروبا'], answer: 0
+            }
+          },
+          {
+            id: 8,
+            badge: 'الدرس الثامن',
+            title: 'الآثار والمصادر الكلاسيكية',
+            info: [
+              { title: 'الثراء الأثري في المملكة', text: 'تزخر المملكة بآلاف المواقع الأثرية الممتدة منذ العصور الحجرية حتى العصور الإسلامية، ومنها مواقع مسجلة في قائمة التراث العالمي (اليونسكو) كالحِجر، والدرعية، وجدة التاريخية، وحمى، والفاو.' },
+              { title: 'المصادر الكلاسيكية', text: 'كتابات المؤرخين والجغرافيين اليونان والرومان (مثل هيرودوت وسترابون وبطليموس) التي وصفت مدن الجزيرة العربية وممالكها وطرق تجارتها.' }
+            ],
+            achievements: [
+              { title: 'إثبات الاستيطان البشري المبكر', text: 'كشفت التنقيبات الأثرية عن حضارات عريقة مثل حضارة المقر (استئناس الخيل) وحضارات العلا وتيماء.' },
+              { title: 'تسجيل مواقع سعودية في اليونسكو', text: 'اعتراف دولي بالقيمة الحضارية الاستثنائية لمواقع المملكة.' }
+            ],
+            traits: [
+              { title: 'العراقة والاستمرارية', text: 'تواصل النشاط الإنساني والحضاري على أرض المملكة منذ آلاف السنين.' }
+            ],
+            notes: [
+              'المصادر الكلاسيكية يُقصد بها كتابات المؤرخين والجغرافيين اليونان والرومان القدماء.'
+            ],
+            quiz: {
+              q: 'ما المقصود بالمصادر الكلاسيكية التي تناولت تاريخ الجزيرة العربية؟', options: ['كتابات المؤرخين والجغرافيين اليونان والرومان', 'الصحف الحديثة', 'الوثائق العثمانية', 'المجلات الاقتصادية'], answer: 0
+            }
+          },
+          {
+            id: 9,
+            badge: 'الدرس التاسع',
+            title: 'الكتابة والشعر',
+            info: [
+              { title: 'تطور الكتابة والخطوط العربية', text: 'انتشرت في الجزيرة العربية خطوط قديمة مثل الخط المسند، والخط الثمودي، واللحياني، والنبطي الذي تطور منه الخط العربي الحالي.' },
+              { title: 'مكانة الشعر العربي', text: 'كان الشعر ديوان العرب وسجل مفاخرهم وأنسابهم وحكمتهم، وتُعد المعلقات السبع/العشر قمة الإبداع الأدبي العربي.' }
+            ],
+            achievements: [
+              { title: 'تطوير الخط العربي', text: 'تطور الخط العربي في شمال الجزيرة العربية ليصبح وعاءً للقرآن الكريم والثقافة الإسلامية.' },
+              { title: 'توثيق التاريخ الاجتماعي بالشعر', text: 'حفظ الشعر العربي تفاصيل الحياة اليومية والقيم والأيام التاريخية للعرب.' }
+            ],
+            traits: [
+              { title: 'الفصاحة والبيان', text: 'قدرة العرب الفائقة على التعبير البليغ وصياغة الحكمة.' }
+            ],
+            notes: [
+              'الخط العربي الحالي تطور عن الخط النبطي في شمال الجزيرة العربية.'
+            ],
+            quiz: {
+              q: 'من أي خط قديم تطور الخط العربي الحالي؟', options: ['الخط النبطي', 'الخط الهيروغليفي', 'الخط المسماري', 'الخط الصيني'], answer: 0
+            }
+          },
+          {
+            id: 10,
+            badge: 'الدرس العاشر',
+            title: 'أسواق العرب',
+            info: [
+              { title: 'مفهوم أسواق العرب الموسمية', text: 'ملتقيات اقتصادية وأدبية واجتماعية كانت تُقام في مواسم محددة من العام في أرجاء الجزيرة العربية.' },
+              { title: 'أشهر الأسواق', text: 'سوق عكاظ (بالطائف)، وسوق ذي المجاز، وسوق مجنة، وسوق دومة الجندل، وسوق هجر.' }
+            ],
+            achievements: [
+              { title: 'التكامل الاقتصادي والثقافي', text: 'لم تقتصر على البيع والشراء، بل كانت منابر للمنافسات الشعرية والخطابة والتحكيم وإصلاح ذات البين.' },
+              { title: 'توحيد اللغة الأدبية', text: 'أسهمت الأسواق في تقريب اللهجات العربية وترسيخ اللغة الفصحى.' }
+            ],
+            traits: [
+              { title: 'التنظيم والأمان', text: 'التزام القبائل بالأشهر الحرم لتأمين التجار والشعراء في الأسواق.' }
+            ],
+            notes: [
+              'يُعد (سوق عكاظ) أشهر أسواق العرب الأدبية والتجارية وكان يقع قرب الطائف.'
+            ],
+            quiz: {
+              q: 'أي الأسواق الآتية يُعد أشهر أسواق العرب الأدبية والتجارية؟', options: ['سوق عكاظ', 'سوق واقف', 'سوق خان الخليلي', 'سوق الحميدية'], answer: 0
+            }
+          },
+          {
+            id: 11,
+            badge: 'الدرس الحادي عشر',
+            title: 'الشخصية العربية',
+            info: [
+              { title: 'مقومات الشخصية العربية الأصيلة', text: 'تشكلت الشخصية العربية في بيئة الجزيرة العربية على منظومة من القيم النبيلة التي أقرها الإسلام وهذبها وزادها سمواً.' }
+            ],
+            achievements: [
+              { title: 'بناء مجتمع متكافل', text: 'إغاثة الملهوف، وإكرام الضيف، وحماية الجار.' }
+            ],
+            traits: [
+              { title: 'الكرم والجود وإكرام الضيف', text: 'أبرز القيم العربية الراسخة في الحضر والبادية.' },
+              { title: 'الشجاعة والمروءة والوفاء بالعهد', text: 'نصرة المظلوم والصدق والأنفة من الذل.' }
+            ],
+            notes: [
+              'جاء الإسلام فأقر مكارم الأخلاق العربية الأصيلة وهذبها، قال ﷺ: "إنما بعثت لأتمم مكارم الأخلاق".'
+            ],
+            quiz: {
+              q: 'من أبرز القيم الأصيلة في الشخصية العربية التي أقرها الإسلام وعززها:', options: ['الكرم والوفاء بالعهد والمروءة', 'التعصب القبلي', 'الغدر', 'البخل'], answer: 0
+            }
+          },
+          {
+            id: 12,
+            badge: 'الدرس الثاني عشر',
+            title: 'الممالك العربية القديمة',
+            info: [
+              { title: 'مملكة كندة (وسط الجزيرة - الفاو)', text: 'قامت في وسط الجزيرة العربية واتخذت من قرية (الفاو) عاصمة لها، وحققت وحدة قبلية واسعة.' },
+              { title: 'ممالك شمال الجزيرة (دادان ولحيان والأنباط وتيماء ودومة الجندل)', text: 'ازدهرت في العلا وتيماء والجوف، وتحكمت في طرق تجارة البخور والتوابل، ومن أبرز آثارها الحِجر (مدائن صالح).' }
+            ],
+            achievements: [
+              { title: 'إقامة أنظمة سياسية وإدارية متقدمة', text: 'تنظيم الحكم وسك العملات وبناء المدن الحصينة.' },
+              { title: 'الهندسة المعمارية والنحت في الصخر', text: 'براعة الأنباط واللحيانيين في نحت الواجهات الصخرية وأنظمة الري.' }
+            ],
+            traits: [
+              { title: 'البراعة التجارية والهندسية', text: 'إدارة القوافل الدولية وحفر القنوات المائية في البيئة الصحراوية.' }
+            ],
+            notes: [
+              'قرية (الفاو) كانت عاصمة مملكة كندة في وسط الجزيرة العربية.',
+              'مدينة (الحِجر) في العلا من أبرز معالم مملكة الأنباط ومملكة لحيان.'
+            ],
+            quiz: {
+              q: 'ما العاصمة التاريخية لمملكة كندة في وسط الجزيرة العربية؟', options: ['قرية الفاو', 'البتراء', 'مأرب', 'تدمر'], answer: 0
+            }
+          },
+          {
+            id: 13,
+            badge: 'الدرس الثالث عشر',
+            title: 'معالم تاريخية إسلامية',
+            info: [
+              { title: 'الحرمان الشريفان والمشاعر المقدسة', text: 'المسجد الحرام بمكة المكرمة (قبلة المسلمين)، والمسجد النبوي بالمدينة المنورة، ومسجد قباء (أول مسجد أُسس في الإسلام)، وجبل أحد وبدر.' },
+              { title: 'دروب الحج التاريخية', text: 'مثل درب زبيدة (الرابط بين الكوفة ومكة المكرمة) بما يحويه من برك ومحطات وآبار.' }
+            ],
+            achievements: [
+              { title: 'انطلاق الرسالة الخاتمة', text: 'من أرض المملكة انطلق نور الإسلام ليضيء أرجاء المعمورة.' },
+              { title: 'رعاية المعالم الإسلامية', text: 'اهتمام الدولة السعودية بترميم وحفظ المعالم التاريخية الإسلامية وتوثيقها.' }
+            ],
+            traits: [
+              { title: 'القدسية والمكانة الروحية', text: 'تهفو قلوب أكثر من مليار ونصف مسلم إلى هذه المعالم المباركة.' }
+            ],
+            notes: [
+              'مسجد قباء في المدينة المنورة هو أول مسجد بُني في الإسلام.'
+            ],
+            quiz: {
+              q: 'ما أول مسجد أُسس وبُني في الإسلام؟', options: ['مسجد قباء', 'المسجد الأقصى', 'جامع عمرو بن العاص', 'الجامع الأموي'], answer: 0
+            }
+          }
+        ],
+        finalExam: [
+          { q: '1. عاصمة مملكة كندة في وسط الجزيرة العربية هي:', options: ['قرية الفاو', 'سوق عكاظ', 'دومة الجندل', 'هجر'], answer: 0 },
+          { q: '2. تطور الخط العربي الحالي من:', options: ['الخط النبطي', 'الخط المسماري', 'الخط الفينيقي', 'الخط اليوناني'], answer: 0 },
+          { q: '3. أول مسجد بُني في الإسلام هو:', options: ['مسجد قباء', 'مسجد الخيف', 'مسجد نمرة', 'مسجد التنعيم'], answer: 0 }
+        ]
+      },
+      {
+        unitId: 3,
+        shortTitle: 'الوحدة الثالثة',
+        title: 'الوحدة الثالثة: التاريخ الوطني - الدولة السعودية الأولى',
+        examTitle: 'تقويم الوحدة الثالثة: الدولة السعودية الأولى',
+        lessons: [
+          {
+            id: 14,
+            badge: 'الدرس الرابع عشر',
+            title: 'جذور تأسيس الدولة السعودية: استقرار بني حنيفة',
+            info: [
+              { title: 'هجرة بني حنيفة إلى اليمامة', text: 'انتقل بنو حنيفة (بقيادة عبيد بن ثعلبة الحنفي) إلى وسط شبه الجزيرة العربية (اليمامة / وادي حنيفة) قبل الإسلام بأكثر من قرنين، واستقروا فيها وبنوا حواضرها.' },
+              { title: 'الامتداد النسبي والتاريخي', text: 'يرجع نسب الأسرة المالكة (آل سعود) إلى بني حنيفة من بكر بن وائل من ربيعة، مما يؤكد أصالة جذورهم في قلب الجزيرة العربية.' }
+            ],
+            achievements: [
+              { title: 'تأسيس الحواضر الزراعية في وادي حنيفة', text: 'استصلاح الأراضي وبناء القرى والحصون في حجر اليمامة والدرعية.' }
+            ],
+            traits: [
+              { title: 'الأصالة والاستقرار', text: 'الارتباط الوثيق بالأرض والدفاع عنها عبر القرون.' }
+            ],
+            notes: [
+              'وادي حنيفة سُمي بهذا الاسم نسبة إلى قبيلة بني حنيفة التي استقرت فيه وعمّرته.'
+            ],
+            quiz: {
+              q: 'نسبةً إلى أي قبيلة سُمي وادي حنيفة في وسط الجزيرة العربية؟', options: ['بني حنيفة', 'قريش', 'الأوس', 'الخزرج'], answer: 0
+            }
+          },
+          {
+            id: 15,
+            badge: 'الدرس الخامس عشر',
+            title: 'جذور تأسيس الدولة السعودية: نشأة المدن',
+            info: [
+              { title: 'تأسيس الدرعية عام 850هـ (1446م)', text: 'قدم مانع بن ربيعة المريدي (الجد الأعلى لآل سعود) من شرق الجزيرة العربية بدعوة من ابن عمه ابن درع، فاستقر في وادي حنيفة وأسس (الدرعية) عام 850هـ.' },
+              { title: 'نمو الحواضر النجدية', text: 'أصبحت الدرعية نقطة جذب للاستقرار والعمران والزراعة والتجارة في وادي حنيفة.' }
+            ],
+            achievements: [
+              { title: 'بناء نواة الدولة المستقبلية', text: 'تأسيس إمارة الدرعية على يد مانع المريدي عام 850هـ لتكون منطلق الدولة السعودية بعد قرابة ثلاثة قرون.' }
+            ],
+            traits: [
+              { title: 'المبادرة والعمران', text: 'تحويل الأراضي البكر (المليبيد وغصيبة) إلى حاضرة مزدهرة.' }
+            ],
+            notes: [
+              'مؤسس الدرعية هو (مانع بن ربيعة المريدي) عام 850هـ (1446م).'
+            ],
+            quiz: {
+              q: 'من هو مؤسس مدينة الدرعية عام 850هـ (1446م)؟', options: ['مانع بن ربيعة المريدي', 'الإمام سعود بن عبدالعزيز', 'الإمام فيصل بن تركي', 'الملك سعود'], answer: 0
+            }
+          },
+          {
+            id: 16,
+            badge: 'الدرس السادس عشر',
+            title: 'إمارة الدرعية',
+            info: [
+              { title: 'تطور إمارة الدرعية قبل التأسيس', text: 'تعاقب على إمارة الدرعية أبناء وأحفاد مانع المريدي (مثل ربيعة، موسى، إبراهيم، مرخان، مقرن، سعود بن محمد) وعززوا استقلالها ومكانتها بين بلدات نجد.' },
+              { title: 'تسمية الأسرة بـ (آل سعود)', text: 'نُسبت الأسرة المالكة الكريمة إلى الأمير (سعود بن محمد بن مقرن) الذي تولى إمارة الدرعية عام 1132هـ.' }
+            ],
+            achievements: [
+              { title: 'حماية استقلال الدرعية', text: 'الحفاظ على استقلالية الإمارة وصد الأطماع الخارجية عنها.' }
+            ],
+            traits: [
+              { title: 'القيادة المتوارثة والحكمة', text: 'تراكم الخبرة الإدارية والسياسية لدى أمراء الدرعية.' }
+            ],
+            notes: [
+              'تُنسب أسرة (آل سعود) إلى الأمير سعود بن محمد بن مقرن والد الإمام محمد بن سعود.'
+            ],
+            quiz: {
+              q: 'إلى من تُنسب الأسرة المالكة الكريمة (آل سعود)؟', options: ['سعود بن محمد بن مقرن', 'مانع المريدي', 'عبدالله بن سعود', 'تركي بن عبدالله'], answer: 0
+            }
+          },
+          {
+            id: 17,
+            badge: 'الدرس السابع عشر',
+            title: 'الدولة السعودية الأولى: التأسيس',
+            info: [
+              { title: 'تولي الإمام محمد بن سعود عام 1139هـ (1727م)', text: 'في منتصف عام 1139هـ (22 فبراير 1727م) تولى الإمام محمد بن سعود الحكم في الدرعية وأسس الدولة السعودية الأولى، وهو يوم التأسيس.' },
+              { title: 'اتفاق الدرعية عام 1157هـ', text: 'دعم الإمام محمد بن سعود دعوة الشيخ محمد بن عبدالوهاب الإصلاحية لتصحيح العقيدة ونشر العلم.' }
+            ],
+            achievements: [
+              { title: 'إقامة دولة الوحدة والأمن', text: 'القضاء على التشتت السياسي وبناء دولة مستقلة ذات سيادة.' }
+            ],
+            traits: [
+              { title: 'الرؤية الاستراتيجية والشجاعة', text: 'الجمع بين بناء الدولة ونصرة الدين.' }
+            ],
+            notes: [
+              '22 فبراير 1727م (1139هـ) هو يوم تأسيس الدولة السعودية الأولى على يد الإمام محمد بن سعود.'
+            ],
+            quiz: {
+              q: 'متى تأسست الدولة السعودية الأولى (يوم التأسيس)؟', options: ['1139 هـ (1727م)', '1240 هـ (1824م)', '1319 هـ (1902م)', '1351 هـ (1932م)'], answer: 0
+            }
+          },
+          {
+            id: 18,
+            badge: 'الدرس الثامن عشر',
+            title: 'المرحلة الأولى لتوحيد البلاد',
+            info: [
+              { title: 'توحيد منطقة نجد', text: 'خاض الإمام محمد بن سعود ومن بعده ابنه الإمام عبدالعزيز بن محمد حملات التوحيد لضم بلدان نجد (الرياض، الخرج، الوشم، سدير، القصيم، حائل) تحت راية الدولة السعودية الأولى.' }
+            ],
+            achievements: [
+              { title: 'دخول الرياض تحت راية التوحيد (1187هـ)', text: 'انضمام الرياض بعد صمود طويل ليكتمل توحيد قلب نجد.' },
+              { title: 'تأمين طرق القوافل في وسط الجزيرة', text: 'انتهاء الحروب بين البلدات النجدية.' }
+            ],
+            traits: [
+              { title: 'النفس الطويل والحلم', text: 'استمرت جهود توحيد نجد سنوات طويلة اتسمت بالحكمة والصبر.' }
+            ],
+            notes: [
+              'بدأ التوحيد في المرحلة الأولى بقلب الجزيرة العربية (منطقة نجد).'
+            ],
+            quiz: {
+              q: 'ما المنطقة التي شملتها المرحلة الأولى من توحيد الدولة السعودية الأولى؟', options: ['منطقة نجد', 'بلاد الشام', 'مصر', 'اليمن'], answer: 0
+            }
+          },
+          {
+            id: 19,
+            badge: 'الدرس التاسع عشر',
+            title: 'المرحلة الثانية لتوحيد البلاد',
+            info: [
+              { title: 'اتساع الدولة لتشمل معظم شبه الجزيرة العربية', text: 'في عهد الإمام عبدالعزيز بن محمد والإمام سعود بن عبدالعزيز (سعود الكبير) امتدت الدولة لتشمل الأحساء، وعسير، والحجاز (مكة المكرمة والمدينة المنورة)، وأجزاء من الخليج وعمان واليمن.' }
+            ],
+            achievements: [
+              { title: 'تحقيق أوسع وحدة سياسية منذ صدر الإسلام', text: 'شملت الدولة السعودية الأولى معظم أرجاء شبه الجزيرة العربية.' },
+              { title: 'تأمين الحرمين الشريفين وطرق الحج', text: 'قضاء تام على قطاع الطرق وتوفير الأمن للحجيج.' }
+            ],
+            traits: [
+              { title: 'الحزم والعدل', text: 'تطبيق الشرع في جميع الأقاليم المنضمة للدولة.' }
+            ],
+            notes: [
+              'بلغت الدولة السعودية الأولى أقصى اتساع لها في عهد الإمام سعود بن عبدالعزيز (سعود الكبير).'
+            ],
+            quiz: {
+              q: 'في عهد أي إمام بلغت الدولة السعودية الأولى أقصى اتساعها الجغرافي؟', options: ['الإمام سعود بن عبدالعزيز', 'الإمام تركي بن عبدالله', 'الإمام فيصل بن تركي', 'الإمام عبدالله بن فيصل'], answer: 0
+            }
+          },
+          {
+            id: 20,
+            badge: 'الدرس العشرون',
+            title: 'مواجهة حملات الأعداء',
+            info: [
+              { title: 'دوافع الحملات العثمانية المعتدية', text: 'أثار اتساع الدولة السعودية الأولى واستقلالها وقوتها قلق الدولة العثمانية، فكلّفت واليها في مصر (محمد علي باشا) بإرسال حملات عسكرية ضخمة للقضاء عليها.' }
+            ],
+            achievements: [
+              { title: 'صمود الجبهة الداخلية', text: 'تلاحم المواطنين مع قيادتهم للدفاع عن وطنهم وعقيدتهم.' }
+            ],
+            traits: [
+              { title: 'الإباء ورفض التبعية', text: 'الدفاع المستميت عن السيادة الوطنية.' }
+            ],
+            notes: [
+              'اعتمدت الحملات المعتدية على أسلحة حديثة ومرتزقة أجانب ومع ذلك واجهت مقاومة باسلة.'
+            ],
+            quiz: {
+              q: 'من الذي كلفته الدولة العثمانية بإرسال حملات عسكرية ضد الدولة السعودية الأولى؟', options: ['محمد علي باشا (والي مصر)', 'نابليون بونابرت', 'الإسكندر الأكبر', 'تيمورلنك'], answer: 0
+            }
+          },
+          {
+            id: 21,
+            badge: 'الدرس الحادي والعشرون',
+            title: 'بعض معارك الدفاع (1226 - 1229هـ)',
+            info: [
+              { title: 'معركة وادي الصفراء (1226هـ)', text: 'انتصر فيها الجيش السعودي بقيادة الأمير عبدالله بن سعود انتصاراً ساحقاً على قوات طوسون باشا قرب المدينة المنورة.' },
+              { title: 'معارك تربة والحناكية', text: 'سطّر فيها أبطال الوطن (ومنهم غالية البقمية في تربة) بطولات خالدة في صد المعتدين.' }
+            ],
+            achievements: [
+              { title: 'هزيمة طلائع الحملات المعتدية', text: 'تكبيد قوات طوسون باشا خسائر فادحة في وادي الصفراء وتربة.' }
+            ],
+            traits: [
+              { title: 'الشجاعة والتضحية', text: 'مشاركة جميع فئات المجتمع (رجالاً ونساءً) في الدفاع عن الوطن.' }
+            ],
+            notes: [
+              'معركة وادي الصفراء (1226هـ) كانت نصراً سعودياً حاسماً على قوات طوسون باشا.'
+            ],
+            quiz: {
+              q: 'ما النتيجة التي انتهت إليها معركة وادي الصفراء عام 1226هـ؟', options: ['انتصار القوات السعودية على قوات طوسون باشا', 'سقوط الدرعية', 'انسحاب البريطانيين', 'عقد معاهدة سلام'], answer: 0
+            }
+          },
+          {
+            id: 22,
+            badge: 'الدرس الثاني والعشرون',
+            title: 'بعض معارك الدفاع (1230 - 1233هـ)',
+            info: [
+              { title: 'حملة إبراهيم باشا وحصار الرس (1232هـ)', text: 'صمد أهالي الرس صموداً أسطورياً أمام حصار إبراهيم باشا لأكثر من ثلاثة أشهر حتى اضطر لطلب الصلح.' },
+              { title: 'حصار الدرعية البطولي (1233هـ)', text: 'استبسل الإمام عبدالله بن سعود وأهالي الدرعية في الدفاع عن عاصمتهم ستة أشهر متواصلة رغم القصف المدفعي.' }
+            ],
+            achievements: [
+              { title: 'أسطورة الصمود في الرس والدرعية', text: 'إثبات بسالة المقاتل السعودي أمام أعتى الجيوش النظامية في ذلك العصر.' }
+            ],
+            traits: [
+              { title: 'الثبات والإقدام', text: 'القتال حتى آخر رمق دفاعاً عن الأرض.' }
+            ],
+            notes: [
+              'صمدت مدينة (الرس) أكثر من ثلاثة أشهر أمام مدفعية إبراهيم باشا عام 1232هـ.'
+            ],
+            quiz: {
+              q: 'أي مدينة صمدت أكثر من ثلاثة أشهر أمام حصار إبراهيم باشا عام 1232هـ؟', options: ['الرس', 'جدة', 'ينبع', 'الدمام'], answer: 0
+            }
+          },
+          {
+            id: 23,
+            badge: 'الدرس الثالث والعشرون',
+            title: 'نهاية الدولة السعودية الأولى',
+            info: [
+              { title: 'سقوط الدرعية عام 1233هـ (1818م)', text: 'بعد ستة أشهر من الحصار والقتال، آثر الإمام عبدالله بن سعود الاستسلام حقناً لدماء أهالي الدرعية وحمايةً للأبرياء، فنُقل إلى إسطنبول واستُشهد هناك رحمه الله.' },
+              { title: 'تدمير الدرعية', text: 'قام إبراهيم باشا بهدم أسوار الدرعية ومنازلها وحرق مزارعها، لكن جذوة الدولة بقيت حية في قلوب أبنائها.' }
+            ],
+            achievements: [
+              { title: 'تضحية القائد من أجل شعبه', text: 'تقديم الإمام عبدالله بن سعود نفسه فداءً لحماية أهالي الدرعية.' }
+            ],
+            traits: [
+              { title: 'الإيثار والشهامة', text: 'تحمل المسؤولية بشجاعة في أصعب اللحظات.' }
+            ],
+            notes: [
+              'انتهت الدولة السعودية الأولى عام 1233هـ (1818م) بسقوط الدرعية، ثم عادت بعد 7 سنوات فقط عام 1240هـ!'
+            ],
+            quiz: {
+              q: 'في أي عام هجري سقطت الدرعية وانتهت الدولة السعودية الأولى؟', options: ['1233 هـ', '1139 هـ', '1240 هـ', '1319 هـ'], answer: 0
+            }
+          },
+          {
+            id: 24,
+            badge: 'الدرس الرابع والعشرون',
+            title: 'الجوانب الحضارية للدولة السعودية الأولى',
+            info: [
+              { title: 'الإدارة والقضاء والتعليم', text: 'نظام إداري محكم يعتمد على البيعة ومجلس الشورى، وقضاء مستقل يحكم بالشرع، وازدهار حلقات العلم في الدرعية وسبالة موضي.' },
+              { title: 'الاقتصاد والأمن والعمران', text: 'ازدهار الزراعة والتجارة، وإنشاء حي الطريف بالدرعية بطرازه المعماري النجدي الفريد.' }
+            ],
+            achievements: [
+              { title: 'بناء حي الطريف بالدرعية', text: 'تحفة معمارية مسجلة في قائمة التراث العالمي (اليونسكو).' },
+              { title: 'نشر التعليم ومحو الأمية', text: 'تشجيع العلماء وطلبة العلم وتخصيص الأوقاف للتعليم.' }
+            ],
+            traits: [
+              { title: 'الرقي الحضاري والمؤسسي', text: 'الاهتمام ببناء الإنسان والعمران جنباً إلى جنب.' }
+            ],
+            notes: [
+              'يُعد (حي الطريف) في الدرعية من أبرز المعالم العمرانية للدولة السعودية الأولى.'
+            ],
+            quiz: {
+              q: 'ما الحي التاريخي الشهير في الدرعية الذي يمثل مركز الحكم في الدولة السعودية الأولى؟', options: ['حي الطريف', 'حي البجيري فقط', 'حي البلد', 'حي الديرة'], answer: 0
+            }
+          }
+        ],
+        finalExam: [
+          { q: '1. أسس مانع بن ربيعة المريدي مدينة الدرعية عام:', options: ['850 هـ', '1139 هـ', '1233 هـ', '1240 هـ'], answer: 0 },
+          { q: '2. انتصرت القوات السعودية على قوات طوسون باشا عام 1226هـ في معركة:', options: ['وادي الصفراء', 'مؤتة', 'حطين', 'القادسية'], answer: 0 },
+          { q: '3. انتهت الدولة السعودية الأولى بسقوط الدرعية عام:', options: ['1233 هـ', '1157 هـ', '1309 هـ', '1351 هـ'], answer: 0 }
+        ]
+      },
+      {
+        unitId: 4,
+        shortTitle: 'الوحدة الرابعة',
+        title: 'الوحدة الرابعة: التاريخ الوطني - الدولة السعودية الثانية',
+        examTitle: 'تقويم الوحدة الرابعة: الدولة السعودية الثانية',
+        lessons: [
+          {
+            id: 25,
+            badge: 'الدرس الخامس والعشرون',
+            title: 'الدولة السعودية الثانية: التأسيس',
+            info: [
+              { title: 'تأسيس الدولة السعودية الثانية (1240هـ / 1824م)', text: 'تمكن الإمام تركي بن عبدالله بن محمد بن سعود من طرد الحاميات المعتدية وإعادة تأسيس الدولة السعودية الثانية عام 1240هـ.' },
+              { title: 'اختيار الرياض عاصمة للدولة', text: 'اتخذ الإمام تركي مدينة الرياض عاصمة للدولة بدلاً من الدرعية المدمرة.' }
+            ],
+            achievements: [
+              { title: 'إحياء الدولة الوطنية بعد 7 سنوات من سقوطها', text: 'برهنة عمق الجذور السعودية والتفاف الناس حول قيادتهم.' }
+            ],
+            traits: [
+              { title: 'العزيمة والشجاعة', text: 'العمل الدؤوب لاسترداد السيادة الوطنية.' }
+            ],
+            notes: [
+              'تأسست الدولة السعودية الثانية عام 1240هـ وعاصمتها الرياض على يد الإمام تركي بن عبدالله.'
+            ],
+            quiz: {
+              q: 'من هو مؤسس الدولة السعودية الثانية عام 1240هـ؟', options: ['الإمام تركي بن عبدالله', 'الإمام محمد بن سعود', 'الملك عبدالعزيز', 'الإمام سعود الكبير'], answer: 0
+            }
+          },
+          {
+            id: 26,
+            badge: 'الدرس السادس والعشرون',
+            title: 'الدولة السعودية الثانية: الاستقرار',
+            info: [
+              { title: 'عهد الإمام فيصل بن تركي', text: 'واصل الإمام فيصل بن تركي بناء الدولة وتعزيز استقرارها وتوحيد مناطقها في فترتي حكمه، ووطد الأمن في نجد والأحساء وعسير.' }
+            ],
+            achievements: [
+              { title: 'إعادة بناء قصر الحكم وتحصين الرياض', text: 'تطوير البنية العمرانية والإدارية في العاصمة الرياض.' },
+              { title: 'بسط الأمن وحماية القوافل', text: 'ازدهار التجارة والزراعة في عهد الإمام فيصل بن تركي.' }
+            ],
+            traits: [
+              { title: 'الحكمة والعدل', text: 'حسن إدارة شؤون البلاد وتقريب العلماء.' }
+            ],
+            notes: [
+              'حكم الإمام فيصل بن تركي الدولة السعودية الثانية على فترتين وشهدت البلاد في عهده استقراراً كبيراً.'
+            ],
+            quiz: {
+              q: 'من الإمام الذي خلف والده الإمام تركي بن عبدالله وعزز استقرار الدولة السعودية الثانية؟', options: ['الإمام فيصل بن تركي', 'الإمام محمد بن سعود', 'الإمام سعود بن عبدالعزيز', 'الملك سعود'], answer: 0
+            }
+          },
+          {
+            id: 27,
+            badge: 'الدرس السابع والعشرون',
+            title: 'الدولة السعودية الثانية: الدفاع عن الدولة',
+            info: [
+              { title: 'مواجهة الحملات المعتدية', text: 'تصدى الإمام فيصل بن تركي وأبناؤه للحملات العثمانية والمصرية المتجددة (مثل حملة خورشيد باشا) وحافظوا على كيان الدولة.' }
+            ],
+            achievements: [
+              { title: 'إفشال محاولات القضاء على الدولة', text: 'نجاح المقاومة الوطنية في الحلوة (جنوب الرياض) في هزيمة قوات إسماعيل بك وخالد باشا عام 1253هـ.' }
+            ],
+            traits: [
+              { title: 'البسالة والتلاحم الشعبي', text: 'تكاتف أهالي حوطة بني تميم والحريق والرياض في معركة الحلوة.' }
+            ],
+            notes: [
+              'معركة (الحلوة) عام 1253هـ من أشهر معارك الدفاع عن الدولة السعودية الثانية.'
+            ],
+            quiz: {
+              q: 'ما اسم المعركة الشهيرة التي انتصرت فيها القوات السعودية في الدولة السعودية الثانية عام 1253هـ؟', options: ['معركة الحلوة', 'معركة ذات الصواري', 'معركة اليرموك', 'معركة عين جالوت'], answer: 0
+            }
+          },
+          {
+            id: 28,
+            badge: 'الدرس الثامن والعشرون',
+            title: 'نهاية الدولة السعودية الثانية',
+            info: [
+              { title: 'الخلافات الداخلية ونهاية الدولة (1309هـ / 1891م)', text: 'أدت الخلافات الداخلية بين أبناء الإمام فيصل بن تركي إلى إضعاف الدولة، مما مكن محمد بن رشيد من السيطرة على الرياض، فغادر الإمام عبدالرحمن بن فيصل مع أسرته (ومنهم الشاب عبدالعزيز) عام 1309هـ.' }
+            ],
+            achievements: [
+              { title: 'الحفاظ على الأسرة والتهيئة للمستقبل', text: 'انتقال الإمام عبدالرحمن بن فيصل وابنه عبدالعزيز إلى الكويت واكتساب الخبرة السياسية لاستعادة الملك.' }
+            ],
+            traits: [
+              { title: 'البصيرة والصبر', text: 'إدراك الإمام عبدالرحمن بن فيصل أهمية الحفاظ على طاقات الأسرة للمرحلة القادمة.' }
+            ],
+            notes: [
+              'انتهت الدولة السعودية الثانية عام 1309هـ (1891م)، وكانت الخلافات الداخلية السبب الرئيس في ضعفها.'
+            ],
+            quiz: {
+              q: 'في أي عام هجري انتهت الدولة السعودية الثانية؟', options: ['1309 هـ', '1240 هـ', '1139 هـ', '1351 هـ'], answer: 0
+            }
+          }
+        ],
+        finalExam: [
+          { q: '1. اتخذ الإمام تركي بن عبدالله عاصمة للدولة السعودية الثانية مدينة:', options: ['الرياض', 'الدرعية', 'حائل', 'الأحساء'], answer: 0 },
+          { q: '2. انتصر السعوديون عام 1253هـ في معركة:', options: ['الحلوة', 'وادي الصفراء', 'الرس', 'بدر'], answer: 0 },
+          { q: '3. انتهت الدولة السعودية الثانية عام:', options: ['1309 هـ', '1233 هـ', '1319 هـ', '1373 هـ'], answer: 0 }
+        ]
+      },
+      {
+        unitId: 5,
+        shortTitle: 'الوحدة الخامسة',
+        title: 'الوحدة الخامسة: التاريخ الوطني - المملكة العربية السعودية',
+        examTitle: 'تقويم الوحدة الخامسة: المملكة العربية السعودية',
+        lessons: [
+          {
+            id: 29,
+            badge: 'الدرس التاسع والعشرون',
+            title: 'المملكة العربية السعودية: التأسيس',
+            info: [
+              { title: 'استرداد الرياض (5 شوال 1319هـ / 15 يناير 1902م)', text: 'قاد الملك عبدالعزيز بن عبدالرحمن آل سعود ملحمة استرداد الرياض بذكاء عسكري وشجاعة نادرة، واضعاً حجر الأساس للمملكة العربية السعودية.' }
+            ],
+            achievements: [
+              { title: 'استعادة عاصمة الآباء والأجداد', text: 'السيطرة على حصن المصمك وإعلان عودة الحكم السعودي.' }
+            ],
+            traits: [
+              { title: 'القيادة والبطولة', text: 'التخطيط المحكم والإقدام مع نخبة من الرجال المخلصين.' }
+            ],
+            notes: [
+              'حصن المصمك في الرياض هو الشاهد التاريخي الخالد على ملحمة استرداد الرياض عام 1319هـ.'
+            ],
+            quiz: {
+              q: 'ما اسم الحصن التاريخي في الرياض الذي شهد ملحمة استردادها عام 1319هـ؟', options: ['حصن المصمك', 'قصر شدا', 'قلعة تاروت', 'قصر إبراهيم'], answer: 0
+            }
+          },
+          {
+            id: 30,
+            badge: 'الدرس الثلاثون',
+            title: 'المملكة العربية السعودية: توحيد البلاد',
+            info: [
+              { title: 'ملحمة التوحيد وإعلان الاسم (1351هـ / 1932م)', text: 'بعد ثلاثين عاماً من الكفاح، صدر الأمر الملكي بتوحيد جميع أجزاء البلاد تحت اسم (المملكة العربية السعودية) في 21 جمادى الأولى 1351هـ الموافق 23 سبتمبر 1932م.' }
+            ],
+            achievements: [
+              { title: 'تأسيس دولة حديثة موحدة', text: 'دمج جميع الأقاليم في وطن واحد ينعم بالأمن والرخاء.' }
+            ],
+            traits: [
+              { title: 'الحكمة والتسامح', text: 'توحيد القلوب قبل توحيد الأرض.' }
+            ],
+            notes: [
+              '23 سبتمبر من كل عام هو اليوم الوطني للمملكة العربية السعودية.'
+            ],
+            quiz: {
+              q: 'في أي يوم ميلادي يُحتفى باليوم الوطني لتوحيد المملكة العربية السعودية؟', options: ['23 سبتمبر', '22 فبراير', '11 مارس', '1 محرم'], answer: 0
+            }
+          },
+          {
+            id: 31,
+            badge: 'الدرس الحادي والثلاثون',
+            title: 'أسس الدولة',
+            info: [
+              { title: 'الأسس الثابتة للمملكة العربية السعودية', text: 'تقوم المملكة على أربعة أسس راسخة: الأساس الديني (القرآن الكريم والسنة النبوية)، الأساس التاريخي (امتداد الدولتين السعوديتين الأولى والثانية)، الأساس التنموي (بناء الإنسان والمكان)، والأساس العالمي (خدمة الإسلام والسلام الدولي).' }
+            ],
+            achievements: [
+              { title: 'النظام الأساسي للحكم', text: 'ترسيخ مبادئ العدل والشورى والمساواة وفق الشريعة الإسلامية.' }
+            ],
+            traits: [
+              { title: 'الثبات على المبادئ', text: 'الجمع بين الأصالة الدينية والتطور الحضاري.' }
+            ],
+            notes: [
+              'دستور المملكة العربية السعودية هو كتاب الله تعالى وسنة رسوله ﷺ.'
+            ],
+            quiz: {
+              q: 'ما دستور المملكة العربية السعودية وأساس حكمها؟', options: ['القرآن الكريم والسنة النبوية', 'القانون الروماني', 'الأعراف القبلية فقط', 'الدستور الفرنسي'], answer: 0
+            }
+          },
+          {
+            id: 32,
+            badge: 'الدرس الثاني والثلاثون',
+            title: 'عهود ملوك المملكة العربية السعودية',
+            info: [
+              { title: 'مسيرة البناء المتواصلة', text: 'تواصلت النهضة الشاملة عبر عهود ملوك المملكة أبناء الملك عبدالعزيز: الملك سعود، الملك فيصل، الملك خالد، الملك فهد، الملك عبدالله، وصولاً إلى عهد خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز وسمو ولي عهده الأمير محمد بن سلمان.' }
+            ],
+            achievements: [
+              { title: 'نهضة شاملة في كل المجالات', text: 'التعليم، الصحة، الصناعة، الاقتصاد، التحول الرقمي، ورؤية المملكة 2030.' }
+            ],
+            traits: [
+              { title: 'الاستمرارية والتكامل', text: 'كل عهد يبني على إنجازات العهد الذي سبقه ويرتقي بالوطن.' }
+            ],
+            notes: [
+              'اتخذ الملك فهد بن عبدالعزيز لقب (خادم الحرمين الشريفين) عام 1407هـ بدلاً من صاحب الجلالة.'
+            ],
+            quiz: {
+              q: 'من أول ملك سعودي اتخذ لقب (خادم الحرمين الشريفين) رسمياً؟', options: ['الملك فهد بن عبدالعزيز', 'الملك سعود بن عبدالعزيز', 'الملك فيصل بن عبدالعزيز', 'الملك خالد بن عبدالعزيز'], answer: 0
+            }
+          },
+          {
+            id: 33,
+            badge: 'الدرس الثالث والثلاثون',
+            title: 'عمارة الحرمين الشريفين',
+            info: [
+              { title: 'أكبر التوسعات في التاريخ الإسلامي', text: 'أولت المملكة منذ عهد الملك عبدالعزيز وحتى عهد الملك سلمان عناية فائقة بتوسعة المسجد الحرام والمسجد النبوي وتطوير المشاعر المقدسة والخدمات الذكية لضيوف الرحمن.' }
+            ],
+            achievements: [
+              { title: 'التوسعات السعودية العملاقة', text: 'مضاعفة الطاقة الاستيعابية للمطاف والمسعى والمسجد النبوي وتوفير أرقى وسائل الراحة والأمان.' }
+            ],
+            traits: [
+              { title: 'شرف الخدمة والمسؤولية', text: 'اعتبار خدمة الحرمين الشريفين والحجاج أعظم شرف للمملكة قيادةً وشعباً.' }
+            ],
+            notes: [
+              'شهد عهد الملك سلمان بن عبدالعزيز استكمال أضخم توسعة للمسجد الحرام ورفع الطاقة الاستيعابية للمطاف.'
+            ],
+            quiz: {
+              q: 'تُعد عمارة الحرمين الشريفين وتوسعتهما من أبرز أولويات:', options: ['ملوك المملكة العربية السعودية جميعاً', 'المنظمات التجارية', 'الجامعات الأجنبية', 'البنوك الدولية'], answer: 0
+            }
+          }
+        ],
+        finalExam: [
+          { q: '1. استرد الملك عبدالعزيز الرياض عام 1319هـ وكان أول معلم سيطر عليه:', options: ['حصن المصمك', 'جبل النور', 'ميناء جدة', 'واحة الأحساء'], answer: 0 },
+          { q: '2. صدر الأمر الملكي بتوحيد البلاد تحت اسم المملكة العربية السعودية عام:', options: ['1351 هـ', '1319 هـ', '1240 هـ', '1436 هـ'], answer: 0 },
+          { q: '3. دستور المملكة العربية السعودية هو:', options: ['القرآن الكريم والسنة النبوية', 'القانون الوضعي', 'ميثاق جنيف', 'النظام التجاري'], answer: 0 }
+        ]
+      },
+      {
+        unitId: 6,
+        shortTitle: 'الوحدة السادسة',
+        title: 'الوحدة السادسة: الشخصيات التاريخية والمصادر',
+        examTitle: 'تقويم الوحدة السادسة: الشخصيات التاريخية',
+        lessons: [
+          {
+            id: 34,
+            badge: 'الدرس الرابع والثلاثون',
+            title: 'الإمام محمد بن سعود (مؤسس الدولة السعودية الأولى)',
+            info: [
+              { title: 'تولي الإمارة والتأسيس (1139هـ / 1727م)', text: 'تولى الإمام محمد بن سعود إمارة الدرعية في منتصف عام 1139هـ (22 فبراير 1727م)، وأسس الدولة السعودية الأولى وعاصمتها الدرعية (يوم التأسيس).' },
+              { title: 'ميثاق الدرعية التاريخي (1157هـ)', text: 'استقبل الإمام محمد بن سعود الشيخ محمد بن عبدالوهاب في الدرعية وعقد معه اتفاقاً تاريخياً عام 1157هـ لنصرة العقيدة الصحيحة والإصلاح.' },
+              { title: 'الوضع السياسي قبل التأسيس', text: 'انهى التأسيس حالة الفوضى والانقسام في وسط الجزيرة العربية وأسس وحدة سياسية مستقلة.' }
+            ],
+            achievements: [
+              { title: 'بناء دولة قوية مستقرة', text: 'تحويل الدرعية من إمارة محلية إلى عاصمة لدولة كبرى ذات سيادة ونفوذ واسع.' },
+              { title: 'توحيد معظم أجزاء نجد وتأمين طرق الحج', text: 'بسط الأمن في الصحراء والطرق الرابطة بين شرق الجزيرة وغربها.' },
+              { title: 'التنظيم الإداري والمالي وبناء السور', text: 'تنظيم موارد الدولة وبيت المال، وبناء سور الدرعية لحمايتها وتحصينها.' }
+            ],
+            traits: [
+              { title: 'التدين والورع', text: 'حرصه الشديد على تطبيق الشريعة الإسلامية ونصرة الدعوة الإصلاحية.' },
+              { title: 'الحكمة وبعد النظر والشجاعة', text: 'قدرته الفائقة على قراءة الواقع السياسي وقيادة الجيوش بثبات.' },
+              { title: 'العدل والإنصاف والكرم', text: 'إنصاف المظلومين وحسن استقبال الوفود والعلماء.' }
+            ],
+            notes: [
+              'يجب التمييز بدقة بين تاريخ التأسيس (1139هـ / 22 فبراير 1727م - يوم التأسيس) وتاريخ اتفاق الدرعية (1157هـ).',
+              'قامت الدولة السعودية الأولى على أسس وطنية خالصة دون تبعية لأي قوة خارجية.'
+            ],
+            quiz: {
+              q: 'في أي عام هجري تولى الإمام محمد بن سعود إمارة الدرعية وأسس الدولة السعودية الأولى؟',
+              options: ['1139 هـ', '1157 هـ', '1240 هـ', '1319 هـ'],
+              answer: 0
+            }
+          },
+          {
+            id: 35,
+            badge: 'الدرس الخامس والثلاثون',
+            title: 'الإمام تركي بن عبدالله بن محمد بن سعود (مؤسس الدولة السعودية الثانية)',
+            info: [
+              { title: 'استعادة الدولة والتأسيس الثاني (1240هـ / 1824م)', text: 'بعد سقوط الدرعية وتدميرها عام 1233هـ، نجح الإمام تركي بن عبدالله في إعادة تأسيس الدولة السعودية الثانية عام 1240هـ (1824م).' },
+              { title: 'اتخاذ الرياض عاصمة للدولة', text: 'اختار الإمام تركي مدينة الرياض عاصمة للدولة السعودية الثانية بدلاً من الدرعية التي تعرضت للتدمير الشامل.' }
+            ],
+            achievements: [
+              { title: 'إعادة بناء وتوحيد الدولة', text: 'استعادة السيادة الوطنية وتوحيد معظم مناطق نجد والأحساء والشمال.' },
+              { title: 'تأسيس الرياض وتحصينها', text: 'بناء سور الرياض وقصر الحكم والجامع الكبير لتكون مركزاً للحكم والعلم.' },
+              { title: 'إعادة الأمن والاستقرار والعدل', text: 'القضاء على الفوضى وإحياء التنظيمات الإدارية والقضائية.' }
+            ],
+            traits: [
+              { title: 'الصبر والمثابرة وعدم اليأس', text: 'تمسكه بالأمل لاستعادة دولة آبائه رغم قلة الإمكانات.' },
+              { title: 'الشجاعة الفائقة وسيفه (الأجرب)', text: 'عُرف بشجاعته النادرة واشتهر بسيفه المعروف بـ (الأجرب).' },
+              { title: 'الذكاء العسكري والعدل والتواضع', text: 'التخطيط السري المحكم ومتابعة شؤون الرعية بنفسه.' }
+            ],
+            notes: [
+              'عاصمة الدولة السعودية الأولى هي (الدرعية)، بينما أصبحت العاصمة في الدولة السعودية الثانية (الرياض).',
+              'سيف الإمام تركي بن عبدالله يُعرف بـ (الأجرب).'
+            ],
+            quiz: {
+              q: 'ما العاصمة التي اتخذها الإمام تركي بن عبدالله للدولة السعودية الثانية عام 1240هـ؟',
+              options: ['الدرعية', 'الرياض', 'الأحساء', 'مكة المكرمة'],
+              answer: 1
+            }
+          },
+          {
+            id: 36,
+            badge: 'الدرس السادس والثلاثون',
+            title: 'الملك عبدالعزيز بن عبدالرحمن آل سعود (موحد المملكة العربية السعودية)',
+            info: [
+              { title: 'استرداد الرياض (5 شوال 1319هـ / يناير 1902م)', text: 'انطلق الملك عبدالعزيز مع رجاله في ملحمة تاريخية لاسترداد الرياض عام 1319هـ، معلناً بداية تأسيس المملكة.' },
+              { title: 'إعلان توحيد المملكة (21 جمادى الأولى 1351هـ / 23 سبتمبر 1932م)', text: 'بعد 30 عاماً من الكفاح، صدر الأمر الملكي بتوحيد البلاد تحت اسم (المملكة العربية السعودية).' }
+            ],
+            achievements: [
+              { title: 'توحيد شتات الجزيرة العربية', text: 'إنهاء قرون من الفرقة وإقامة أكبر وحدة سياسية مستقرة في تاريخ الجزيرة الحديث.' },
+              { title: 'توطين البادية وإنشاء الهجر', text: 'مشروع حضاري رائد لتحويل القبائل إلى مجتمعات مستقرة منتجة.' },
+              { title: 'اكتشاف النفط وتأسيس أنظمة الدولة الحديثة', text: 'تصدير أول شحنة نفط عام 1358هـ، وتأسيس مجلس الشورى والوزارات وعمارة الحرمين.' }
+            ],
+            traits: [
+              { title: 'الإيمان العميق والعزيمة الفولاذية', text: 'التوكل على الله والإصرار على تحقيق الوحدة.' },
+              { title: 'الحنكة السياسية والعفو عند المقدرة', text: 'تأليف القلوب والعفو عن الخصوم بعد النصر.' },
+              { title: 'الحزم في تطبيق الشرع والكرم والجود', text: 'إرساء هيبة القانون ومجالس مفتوحة للمواطنين.' }
+            ],
+            notes: [
+              '1319هـ (استرداد الرياض) ← 1351هـ / 23 سبتمبر 1932م (إعلان توحيد المملكة العربية السعودية واليوم الوطني).'
+            ],
+            quiz: {
+              q: 'متى أُعلن توحيد البلاد تحت اسم (المملكة العربية السعودية) الذي يوافق اليوم الوطني؟',
+              options: ['5 شوال 1319 هـ', '21 جمادى الأولى 1351 هـ (23 سبتمبر 1932م)', '14 ربيع الأول 1358 هـ', '3 ربيع الآخر 1436 هـ'],
+              answer: 1
+            }
+          },
+          {
+            id: 37,
+            badge: 'الدرس السابع والثلاثون',
+            title: 'خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز آل سعود (حفظه الله)',
+            info: [
+              { title: 'تولي مقاليد الحكم (3 ربيع الآخر 1436هـ / 23 يناير 2015م)', text: 'بويع خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز ملكاً للمملكة عام 1436هـ ليقود مرحلة تاريخية من الحزم والتطوير.' },
+              { title: 'خبرة قيادية تمتد لأكثر من 60 عاماً', text: 'أمير منطقة الرياض لأكثر من خمسة عقود، ثم وزير الدفاع، ثم ولي العهد.' }
+            ],
+            achievements: [
+              { title: 'إطلاق رؤية السعودية 2030', text: 'إطلاق الرؤية الطموحة التي يقودها سمو ولي العهد الأمير محمد بن سلمان لبناء مجتمع حيوي واقتصاد مزدهر ووطن طموح.' },
+              { title: 'تطوير هيكلة أجهزة الدولة والحوكمة', text: 'إنشاء (مجلس الشؤون السياسية والأمنية) و(مجلس الشؤون الاقتصادية والتنمية).' },
+              { title: 'التوسعات التاريخية للحرمين وتمكين الشباب والمرأة', text: 'أضخم مشاريع التوسعة والخدمات الذكية وريادة المملكة في مجموعة العشرين G20.' }
+            ],
+            traits: [
+              { title: 'الحزم والعزم في اتخاذ القرار', text: 'حماية أمن الوطن واستقرار المنطقة ونصرة الأشقاء.' },
+              { title: 'الشغف بالتاريخ (مؤرخ آل سعود)', text: 'معرفته الموسوعية الدقيقة بتاريخ الجزيرة العربية ودعمه لدارة الملك عبدالعزيز.' },
+              { title: 'الانضباط الدقيق والقرب من المواطنين', text: 'قدوة في احترام المواعيد ومتابعة المشاريع وتكريم المبدعين.' }
+            ],
+            notes: [
+              'يُلقب الملك سلمان بـ (مؤرخ آل سعود) لمعرفته العميقة بالتاريخ والأنساب.',
+              'أنشأ مجلسين رئيسيين لإدارة الدولة بكفاءة: مجلس الشؤون السياسية والأمنية، ومجلس الشؤون الاقتصادية والتنمية.'
+            ],
+            quiz: {
+              q: 'بماذا يُلقب خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز نظراً لمعرفته العميقة بالتاريخ؟',
+              options: ['فارس الصحراء', 'مؤرخ آل سعود', 'عميد الدبلوماسية', 'رائد الهجر'],
+              answer: 1
+            }
+          }
+        ],
+        finalExam: [
+          { q: '1. تأسست الدولة السعودية الأولى على يد الإمام محمد بن سعود عام:', options: ['1139 هـ', '1240 هـ', '1319 هـ', '1351 هـ'], answer: 0 },
+          { q: '2. عاصمة الدولة السعودية الثانية التي اتخذها الإمام تركي بن عبدالله هي:', options: ['الدرعية', 'الرياض', 'الطائف', 'المدينة المنورة'], answer: 1 },
+          { q: '3. أُطلقت رؤية السعودية 2030 في عهد:', options: ['الملك عبدالعزيز', 'الملك سعود', 'الملك فيصل', 'خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز'], answer: 3 }
+        ]
+      }
+    ];
+  </script>
+
+  <!-- ==================== FIREBASE CLOUD SYNC & APP LOGIC ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORAGE_KEY = 'aljeel_history_lms_v3';
+
+    const BLOOM_LEVELS = [
+      { id: 'remember', name: 'التذكر', group: 'lower', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300', dotClass: 'bg-sky-600' },
+      { id: 'understand', name: 'الفهم', group: 'lower', badgeClass: 'bg-teal-100 text-teal-900 border-teal-300', dotClass: 'bg-teal-600' },
+      { id: 'apply', name: 'التطبيق', group: 'higher', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300', dotClass: 'bg-emerald-600' },
+      { id: 'analyze', name: 'التحليل', group: 'higher', badgeClass: 'bg-amber-100 text-amber-900 border-amber-300', dotClass: 'bg-amber-600' },
+      { id: 'evaluate', name: 'التقويم', group: 'higher', badgeClass: 'bg-orange-100 text-orange-900 border-orange-300', dotClass: 'bg-orange-600' },
+      { id: 'create', name: 'الإبداع', group: 'higher', badgeClass: 'bg-purple-100 text-purple-900 border-purple-300', dotClass: 'bg-purple-700' }
+    ];
+
+    function buildUnitBloomBank(unit) {
+      const firstLesson = unit.lessons[0];
+      const lastLesson = unit.lessons[unit.lessons.length - 1];
+      const uTitle = unit.title.replace(/^الوحدة [^:]+:\s*/, '');
+      const baseQuiz = firstLesson.quiz;
+      const examQ = unit.finalExam[0] || baseQuiz;
+
+      return [
+        {
+          id: `${unit.unitId}-b1`,
+          bloom: 'remember',
+          type: 'mcq',
+          typeLabel: 'اختيار من متعدد',
+          prompt: baseQuiz.q,
+          options: baseQuiz.options,
+          correctIndex: baseQuiz.answer,
+          hint: `تلميح: ارجع إلى محور (أهم المعلومات) في ${firstLesson.badge}: ${firstLesson.title}.`,
+          summary: `ملخص تأسيسي: يركز هذا السؤال على استرجاع حقيقة تاريخية مباشرة من ${unit.shortTitle} (${firstLesson.title}).`,
+          feedback: 'أحسنت! استرجاع الحقائق والمفاهيم التاريخية بدقة يمثل القاعدة الأولى للتحصيل العلمي.'
+        },
+        {
+          id: `${unit.unitId}-b2`,
+          bloom: 'understand',
+          type: 'tf',
+          typeLabel: 'صح / خطأ مع تعليل',
+          prompt: `تُعد دراسة (${uTitle}) وسيلة لفهم السياق التاريخي واستخلاص العبر دون الاكتفاء بحفظ التواريخ المجردة.`,
+          options: ['صحيح — لأن التاريخ يربط الأحداث بسياقها وعبرها', 'خطأ — التاريخ مجرد سرد لتواريخ منفصلة'],
+          correctIndex: 0,
+          hint: `تلميح: فكّر في قيمة دراسة ${unit.shortTitle} في ربط الماضي بالحاضر.`,
+          summary: `ملخص تأسيسي: الفهم التاريخي يعني إدراك المعنى والسبب والسياق وراء الحدث وليس الحفظ الآلي فقط.`,
+          feedback: 'ممتاز! الفهم العميق يربط المعلومة التاريخية بمعناها ودلالتها.'
+        },
+        {
+          id: `${unit.unitId}-b3`,
+          bloom: 'apply',
+          type: 'order',
+          typeLabel: 'ترتيب زمني / خطوات تطبيقية',
+          prompt: `رتّب الخطوات المنهجية التالية لتطبيق مهارة البحث والدراسة في (${uTitle}) من الأولى إلى الأخيرة:`,
+          options: [
+            '1) تحديد الموضوع والهدف → 2) جمع المعلومات والمصادر → 3) التحقق والاستنتاج',
+            '1) إصدار الحكم النهائي → 2) تجاهل المصادر → 3) قراءة العنوان فقط',
+            '1) نقل الرواية دون تحقق → 2) كتابة النتيجة → 3) البحث عن المصدر'
+          ],
+          correctIndex: 0,
+          hint: `تلميح: يبدأ الباحث دائماً بتحديد الهدف ثم جمع المادة العلمية ثم الاستنتاج.`,
+          summary: `ملخص تأسيسي: تطبيق المهارة التاريخية يتطلب تسلسلاً منظماً يبدأ بتحديد الهدف وجمع المعلومات.`,
+          feedback: 'رائع! أحسنت تطبيق الخطوات المنهجية بترتيب منطقي سليم.'
+        },
+        {
+          id: `${unit.unitId}-b4`,
+          bloom: 'analyze',
+          type: 'match',
+          typeLabel: 'تحليل وربط / تصنيف',
+          prompt: `حلّل العلاقة بين (${firstLesson.title}) و(${lastLesson.title}) ضمن (${uTitle}): ما العنصر الذي يربط بين تطور الأحداث في هذه الوحدة؟`,
+          options: [
+            'الترابط السببي والتراكم الحضاري والسياسي عبر مراحل الوحدة',
+            'انفصال كل درس تماماً دون أي أثر تاريخي أو زمني',
+            'اعتماد الأحداث على الصدفة المطلقة دون عوامل مؤثرة'
+          ],
+          correctIndex: 0,
+          hint: `تلميح: قارن بين بداية الوحدة ونهايتها في محور (أهم الإنجازات).`,
+          summary: `ملخص تأسيسي: التحليل التاريخي يربط بين الأسباب والنتائج والتطور عبر مراحل الوحدة.`,
+          feedback: 'تحليل دقيق! قدرتك على ربط المراحل التاريخية تعكس وعياً تحليلياً متقدماً.'
+        },
+        {
+          id: `${unit.unitId}-b5`,
+          bloom: 'evaluate',
+          type: 'case',
+          typeLabel: 'تقويم موقف / إصدار حكم',
+          prompt: `لو طُلب منك تقويم رواية تاريخية حول (${uTitle}) تفتقر إلى التوثيق وتغلب عليها المبالغة، فما الحكم والموقف العلمي الأنسب؟`,
+          options: [
+            'عدم اعتمادها كدليل قاطع ومقارنتها بالمصادر الموثوقة قبل إصدار الحكم',
+            'قبولها فوراً لأنها مكتوبة بأسلوب حماسي جذاب',
+            'إهمال علم التاريخ بالكامل بسبب وجود روايات غير موثقة'
+          ],
+          correctIndex: 0,
+          hint: `تلميح: راجع محور (ملاحظات مهمة) حول التثبت والنقد والموثوقية.`,
+          summary: `ملخص تأسيسي: التقويم التاريخي يعني إصدار حكم علمي مبني على التثبت وموثوقية المصدر.`,
+          feedback: 'حكم سليم! التقويم الموضوعي يوازن بين الأدلة والمصادر قبل اعتماد النتيجة.'
+        },
+        {
+          id: `${unit.unitId}-b6`,
+          bloom: 'create',
+          type: 'creative',
+          typeLabel: 'إبداع / تصميم مبادرة أو سيناريو',
+          prompt: `بصفتك طالباً في ثانوية الجيل التعليمية، ما المبادرة الإبداعية الأنسب لإبراز دروس (${uTitle}) لزملائك بأسلوب معاصر؟`,
+          options: [
+            'تصميم خط زمني تفاعلي أو معرض رقمي يربط الأحداث بالقيم والهوية الوطنية',
+            'الاستغناء عن قراءة الدروس والاكتفاء بحفظ سؤال واحد فقط',
+            'نسخ النصوص دون أي إبداع أو توضيح بصري'
+          ],
+          correctIndex: 0,
+          hint: `تلميح: يجمع التفكير الإبداعي بين المعلومة التاريخية والابتكار في العرض والتقديم.`,
+          summary: `ملخص تأسيسي: الإبداع التاريخي يبتكر وسيلة أو مبادرة جديدة لإيصال الفكرة بوضوح وتأثير.`,
+          feedback: 'إبداع متميز! تحويل المعرفة التاريخية إلى مبادرة تفاعلية هو قمة الإتقان.'
+        }
+      ];
+    }
+
+    let appState = {
+      teacherPin: '1234',
+      demoMode: true,
+      students: []
+    };
+
+    let activeUnitId = 1;
+    let activeLessonId = 1;
+    let isViewingFinalExam = false;
+    let currentStudentId = null;
+    let isTeacherUnlocked = false;
+    let clearConfirmPending = false;
+
+    // Individual differences & QBank state
+    let learningTrack = 'standard'; // 'foundational' | 'standard' | 'enrichment'
+    let fontComfortLarge = false;
+    let highContrastMode = false;
+    let qbankUnitId = 1;
+    let bloomFilter = 'all';
+    let qbankCurrentIndex = 0;
+    let qbankAnswers = {}; // questionId -> selectedOptionIndex
+    let qbankFlagged = {}; // questionId -> boolean
+    let qbankHintShown = {}; // questionId -> boolean
+
+    // Cloud Firebase references
+    let db = null;
+    let cloudDocRef = null;
+    let isCloudConnected = false;
+    let isApplyingRemoteSnapshot = false;
+
+    const DEFAULT_DEMO_STUDENTS = [
+      {
+        id: 'ST-101',
+        name: 'عبدالله بن فهد العتيبي',
+        className: 'أول ثانوي - أ',
+        pin: '1001',
+        coursework: 19,
+        participation: 20,
+        exams: 56,
+        completedLessons: [1, 2, 3, 4, 5, 6, 34, 35, 36, 37],
+        completedUnitsExams: [1, 6],
+        note: 'طالب متميز ومنضبط، أتم دروس الوحدة الأولى والسادسة بتفوق.'
+      },
+      {
+        id: 'ST-102',
+        name: 'سعود بن خالد القحطاني',
+        className: 'أول ثانوي - أ',
+        pin: '1002',
+        coursework: 18,
+        participation: 18,
+        exams: 52,
+        completedLessons: [1, 2, 7, 8, 14, 17, 34, 35],
+        completedUnitsExams: [6],
+        note: 'تفاعل ممتاز في المحاكاة الرقمية، يوصى بإكمال بقية الوحدات.'
+      },
+      {
+        id: 'ST-103',
+        name: 'محمد بن سعد الدوسري',
+        className: 'أول ثانوي - أ',
+        pin: '1003',
+        coursework: 20,
+        participation: 19,
+        exams: 58,
+        completedLessons: Array.from({ length: 20 }, (_, i) => i + 1),
+        completedUnitsExams: [1, 2, 3],
+        note: 'أداء استثنائي في الاختبارات وأعمال السنة، مرشح للتكريم.'
+      },
+      {
+        id: 'ST-104',
+        name: 'فيصل بن ناصر الشمري',
+        className: 'أول ثانوي - ب',
+        pin: '1004',
+        coursework: 16,
+        participation: 15,
+        exams: 45,
+        completedLessons: [1, 2, 3],
+        completedUnitsExams: [],
+        note: 'مستوى جيد، يحتاج إلى إتمام التقويمات الختامية للوحدات.'
+      },
+      {
+        id: 'ST-105',
+        name: 'راكان بن عبدالعزيز الحربي',
+        className: 'أول ثانوي - ب',
+        pin: '1005',
+        coursework: 19,
+        participation: 20,
+        exams: 54,
+        completedLessons: [1, 2, 3, 4, 5, 6, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+        completedUnitsExams: [1, 5, 6],
+        note: 'مشاركة صفية ورقمية رائعة وحرص دائم على التميز.'
+      }
+    ];
+
+    function setCloudStatus(status, text) {
+      const badge = document.getElementById('cloud-status-badge');
+      const dot = document.getElementById('cloud-dot');
+      const label = document.getElementById('cloud-status-text');
+      if (!badge || !dot || !label) return;
+
+      label.textContent = text;
+      if (status === 'connected') {
+        badge.className = 'flex items-center gap-1.5 bg-emerald-950/90 border border-emerald-400/60 px-2.5 py-0.5 rounded-full text-xs font-bold text-emerald-300';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else if (status === 'syncing') {
+        badge.className = 'flex items-center gap-1.5 bg-amber-950/90 border border-amber-400/60 px-2.5 py-0.5 rounded-full text-xs font-bold text-amber-300';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-ping';
+      } else {
+        badge.className = 'flex items-center gap-1.5 bg-slate-800/90 border border-slate-500 px-2.5 py-0.5 rounded-full text-xs font-bold text-slate-300';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+      }
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setCloudStatus('offline', 'تخزين محلي آمن');
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) {
+          setCloudStatus('offline', 'تخزين محلي آمن');
+          return;
+        }
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        cloudDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'history_lms_platform', 'main_state');
+
+        onSnapshot(cloudDocRef, (snapshot) => {
+          if (snapshot.exists()) {
+            const remoteData = snapshot.data();
+            if (remoteData && Array.isArray(remoteData.students)) {
+              isApplyingRemoteSnapshot = true;
+              appState = {
+                teacherPin: remoteData.teacherPin || '1234',
+                demoMode: Boolean(remoteData.demoMode),
+                students: remoteData.students
+              };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              refreshAllUI();
+              isApplyingRemoteSnapshot = false;
+            }
+          } else {
+            // Seed initial cloud document
+            setDoc(cloudDocRef, appState).catch(() => {});
+          }
+          isCloudConnected = true;
+          setCloudStatus('connected', 'متصل بالسحابة (مزامنة لحظية)');
+        }, (err) => {
+          console.error('Firestore listener error:', err);
+          setCloudStatus('offline', 'وضع محلي احتياطي');
+        });
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setCloudStatus('offline', 'وضع محلي احتياطي');
+      }
+    }
+
+    async function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      updateDemoBadge();
+
+      if (cloudDocRef && !isApplyingRemoteSnapshot) {
+        try {
+          setCloudStatus('syncing', 'جاري المزامنة السحابية...');
+          await setDoc(cloudDocRef, appState);
+          setCloudStatus('connected', 'متصل بالسحابة (تم الحفظ)');
+        } catch (e) {
+          console.error('Cloud save failed:', e);
+          setCloudStatus('offline', 'محفوظ محلياً');
+        }
+      }
+    }
+
+    function refreshAllUI() {
+      updateDemoBadge();
+      applyLearningTrackUI();
+      renderUnitsSelector();
+      renderLessonsSidebar();
+      if (!isViewingFinalExam) {
+        renderLessonViewer(activeLessonId);
+      }
+      renderQBank();
+      populateStudentSelects();
+      if (currentStudentId) {
+        const stu = getActiveStudent();
+        if (stu) {
+          document.getElementById('header-student-name').textContent = stu.name;
+          renderStudentPortal();
+        }
+      }
+      if (isTeacherUnlocked) {
+        renderTeacherTable();
+      }
+      updateCertificatePreview();
+    }
+
+    function setLearningTrack(track) {
+      learningTrack = track;
+      applyLearningTrackUI();
+      if (!isViewingFinalExam) {
+        renderLessonViewer(activeLessonId);
+      }
+      renderQBank();
+      const trackNames = {
+        foundational: 'المسار التأسيسي الداعم (ملخصات مبسطة وتلميحات إرشادية)',
+        standard: 'المسار المتوسط القياسي',
+        enrichment: 'المسار الإثرائي المتقدم (تحديات ونقاط إضافية)'
+      };
+      showToast(`تم تفعيل: ${trackNames[track]}`, 'success');
+    }
+
+    function applyLearningTrackUI() {
+      ['foundational', 'standard', 'enrichment'].forEach(t => {
+        const btn = document.getElementById(`track-btn-${t}`);
+        if (!btn) return;
+        if (t === learningTrack) {
+          btn.className = 'track-btn px-3 py-1 rounded-full font-bold border transition bg-moe-dark text-white border-moe-dark shadow-sm';
+        } else {
+          btn.className = 'track-btn px-3 py-1 rounded-full font-bold border transition bg-white text-slate-700 border-slate-300 hover:border-moe-primary';
+        }
+      });
+    }
+
+    function toggleFontComfort() {
+      fontComfortLarge = !fontComfortLarge;
+      document.body.classList.toggle('font-comfort-lg', fontComfortLarge);
+      const btn = document.getElementById('btn-font-comfort');
+      if (btn) {
+        btn.classList.toggle('bg-moe-dark', fontComfortLarge);
+        btn.classList.toggle('text-white', fontComfortLarge);
+      }
+      showToast(fontComfortLarge ? 'تم تفعيل الخط المريح للقراءة.' : 'تمت إعادة حجم الخط للوضع الافتراضي.', 'success');
+    }
+
+    function toggleHighContrast() {
+      highContrastMode = !highContrastMode;
+      document.body.classList.toggle('high-contrast-mode', highContrastMode);
+      const btn = document.getElementById('btn-high-contrast');
+      if (btn) {
+        btn.classList.toggle('bg-moe-dark', highContrastMode);
+        btn.classList.toggle('text-white', highContrastMode);
+      }
+      showToast(highContrastMode ? 'تم تفعيل وضع التباين العالي.' : 'تمت إعادة التباين للوضع القياسي.', 'success');
+    }
+
+    function initApp() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          appState = JSON.parse(saved);
+        } catch (e) {
+          appState.students = JSON.parse(JSON.stringify(DEFAULT_DEMO_STUDENTS));
+        }
+      } else {
+        appState.students = JSON.parse(JSON.stringify(DEFAULT_DEMO_STUDENTS));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      }
+
+      const today = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('cert-date-input').value = today;
+
+      refreshAllUI();
+      initCloudSync();
+    }
+
+    function updateDemoBadge() {
+      const badge = document.getElementById('demo-mode-badge');
+      if (appState.demoMode) badge.classList.remove('hidden');
+      else badge.classList.add('hidden');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-moe-dark text-white border-emerald-400',
+        warning: 'bg-amber-600 text-white border-amber-300',
+        error: 'bg-rose-700 text-white border-rose-400'
+      };
+      toast.className = `${colors[type] || colors.success} border-r-4 px-4 py-3 rounded-xl shadow-lg text-xs md:text-sm font-bold transition-all pointer-events-auto`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3500);
+    }
+
+    function switchTab(tabName) {
+      const sections = ['lessons', 'qbank', 'student', 'teacher', 'certificates'];
+      sections.forEach(sec => {
+        const secEl = document.getElementById(`section-${sec}`);
+        if (secEl) secEl.classList.add('hidden');
+        const btn = document.getElementById(`nav-${sec}`);
+        if (btn) {
+          btn.classList.remove('bg-emerald-600', 'text-white', 'shadow');
+          btn.classList.add('text-slate-300', 'hover:bg-white/10');
+        }
+        const bBtn = document.getElementById(`bottom-nav-${sec}`);
+        if (bBtn) {
+          bBtn.classList.remove('bg-emerald-700', 'text-amber-300');
+          bBtn.classList.add('text-slate-300', 'hover:bg-white/10');
+        }
+      });
+
+      const activeSecEl = document.getElementById(`section-${tabName}`);
+      if (activeSecEl) activeSecEl.classList.remove('hidden');
+
+      const activeBtn = document.getElementById(`nav-${tabName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow');
+        activeBtn.classList.remove('text-slate-300', 'hover:bg-white/10');
+      }
+
+      const activeBottomBtn = document.getElementById(`bottom-nav-${tabName}`);
+      if (activeBottomBtn) {
+        activeBottomBtn.classList.add('bg-emerald-700', 'text-amber-300');
+        activeBottomBtn.classList.remove('text-slate-300', 'hover:bg-white/10');
+      }
+
+      if (tabName === 'qbank') {
+        qbankUnitId = activeUnitId;
+        renderQBank();
+      } else if (tabName === 'student') {
+        renderStudentPortal();
+      } else if (tabName === 'teacher' && isTeacherUnlocked) {
+        renderTeacherTable();
+      } else if (tabName === 'certificates') {
+        populateStudentSelects();
+        updateCertificatePreview();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function returnToCurrentLesson() {
+      switchTab('lessons');
+      renderLessonViewer(activeLessonId);
+    }
+
+    function getActiveStudent() {
+      if (!currentStudentId) return null;
+      return appState.students.find(s => s.id === currentStudentId) || null;
+    }
+
+    function getActiveUnit() {
+      return COURSE_UNITS.find(u => u.unitId === activeUnitId) || COURSE_UNITS[0];
+    }
+
+    function selectUnit(unitId) {
+      activeUnitId = unitId;
+      isViewingFinalExam = false;
+      const unit = getActiveUnit();
+      activeLessonId = unit.lessons[0].id;
+      renderUnitsSelector();
+      renderLessonsSidebar();
+      renderLessonViewer(activeLessonId);
+    }
+
+    function renderUnitsSelector() {
+      const bar = document.getElementById('units-selector-bar');
+      const stu = getActiveStudent();
+      const completedAll = stu ? (stu.completedLessons || []) : [];
+
+      const totalLessonsCount = 37;
+      const totalDone = completedAll.length;
+      const totalPercent = Math.round((totalDone / totalLessonsCount) * 100);
+      document.getElementById('course-total-progress-text').textContent = `${totalDone} / ${totalLessonsCount} درساً (${totalPercent}%)`;
+
+      bar.innerHTML = COURSE_UNITS.map(u => {
+        const isSelected = u.unitId === activeUnitId;
+        const unitLessonIds = u.lessons.map(l => l.id);
+        const doneInUnit = unitLessonIds.filter(id => completedAll.includes(id)).length;
+        const pct = Math.round((doneInUnit / u.lessons.length) * 100);
+
+        return `
+          <button onclick="selectUnit(${u.unitId})" class="text-right p-2.5 rounded-2xl border transition flex flex-col justify-between ${
+            isSelected
+              ? 'bg-moe-dark text-white border-moe-dark shadow-md'
+              : 'bg-slate-50 hover:bg-emerald-50/70 text-slate-800 border-slate-200'
+          }">
+            <div class="flex items-center justify-between w-full mb-1">
+              <span class="text-[11px] font-extrabold ${isSelected ? 'text-amber-300' : 'text-moe-primary'}">${u.shortTitle}</span>
+              <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isSelected ? 'bg-white/15 text-white' : 'bg-white text-slate-600'}">${pct}%</span>
+            </div>
+            <div class="text-xs font-bold line-clamp-1">${u.title.replace(/^الوحدة [^:]+:\s*/, '')}</div>
+            <div class="text-[10px] mt-1 ${isSelected ? 'text-emerald-200' : 'text-slate-500'}">${u.lessons.length} دروس</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLessonsSidebar() {
+      const list = document.getElementById('lessons-sidebar-list');
+      const unit = getActiveUnit();
+      const stu = getActiveStudent();
+      const completed = stu ? (stu.completedLessons || []) : [];
+
+      const unitIds = unit.lessons.map(l => l.id);
+      const completedCount = unitIds.filter(id => completed.includes(id)).length;
+      const percent = Math.round((completedCount / unit.lessons.length) * 100);
+      const pts = completedCount * 25;
+      const maxPts = unit.lessons.length * 25;
+
+      document.getElementById('sidebar-unit-badge').textContent = unit.shortTitle;
+      document.getElementById('sidebar-unit-title').textContent = unit.title.replace(/^الوحدة [^:]+:\s*/, '');
+      document.getElementById('unit-progress-percent').textContent = `${percent}%`;
+      document.getElementById('unit-progress-bar').style.width = `${percent}%`;
+      document.getElementById('unit-completed-lessons').textContent = `${completedCount} / ${unit.lessons.length}`;
+      document.getElementById('unit-earned-points').textContent = `${pts} / ${maxPts}`;
+      document.getElementById('sidebar-list-heading').textContent = `فهرس دروس ${unit.shortTitle} (${unit.lessons.length} دروس)`;
+      document.getElementById('sidebar-exam-title').textContent = unit.examTitle;
+
+      list.innerHTML = unit.lessons.map(lesson => {
+        const isDone = completed.includes(lesson.id);
+        const isSelected = !isViewingFinalExam && activeLessonId === lesson.id;
+        return `
+          <button onclick="renderLessonViewer(${lesson.id})" class="w-full text-right p-3 rounded-2xl border transition flex items-center justify-between gap-2 ${
+            isSelected
+              ? 'border-moe-primary bg-moe-light/70 shadow-sm'
+              : 'border-slate-200 hover:border-emerald-300 bg-white'
+          }">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                  isDone ? 'bg-moe-dark text-white' : 'bg-slate-100 text-slate-600'
+                }">${lesson.badge}</span>
+                <span class="text-[10px] font-bold ${isDone ? 'text-emerald-700' : 'text-amber-600'}">
+                  ${isDone ? 'مكتمل ✓' : 'قيد الدراسة'}
+                </span>
+              </div>
+              <div class="text-xs font-extrabold text-slate-800 line-clamp-1">${lesson.title}</div>
+            </div>
+            <span class="text-xs font-extrabold ${isDone ? 'text-moe-dark' : 'text-slate-400'} shrink-0">
+              ${isDone ? '100%' : '0%'}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderLessonViewer(lessonId) {
+      isViewingFinalExam = false;
+      activeLessonId = lessonId;
+      const unit = getActiveUnit();
+      const lesson = unit.lessons.find(l => l.id === lessonId) || unit.lessons[0];
+      activeLessonId = lesson.id;
+      renderLessonsSidebar();
+
+      const stu = getActiveStudent();
+      const isDone = stu ? (stu.completedLessons || []).includes(lesson.id) : false;
+
+      const currentIndex = unit.lessons.findIndex(l => l.id === lesson.id);
+      const nextLesson = currentIndex < unit.lessons.length - 1 ? unit.lessons[currentIndex + 1] : null;
+      const prevLesson = currentIndex > 0 ? unit.lessons[currentIndex - 1] : null;
+
+      const foundationalBanner = learningTrack === 'foundational' ? `
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-sky-950 space-y-1">
+          <div class="font-extrabold text-sky-900">💡 ملخص تأسيسي ميسّر (${lesson.badge}):</div>
+          <p class="leading-6">${lesson.info[0]?.text || ''} — <strong>أبرز نقطة للمذاكرة:</strong> ${lesson.notes[0] || ''}</p>
+        </div>
+      ` : learningTrack === 'enrichment' ? `
+        <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4 text-xs text-purple-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-purple-900">👑 مسار الإثراء والتفوق:</strong> جرّب أسئلة التحليل والتقويم والإبداع في بنك الأسئلة لاكتساب نقاط ومهارات عليا متقدمة.
+          </div>
+          <button type="button" onclick="switchTab('qbank')" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-3 py-1.5 rounded-xl shrink-0">
+            الذهاب لبنك الأسئلة
+          </button>
+        </div>
+      ` : '';
+
+      const container = document.getElementById('lesson-viewer-container');
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="border-b border-slate-100 pb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-moe-dark text-white text-xs font-bold px-3 py-1 rounded-full">${unit.shortTitle} • ${lesson.badge}</span>
+                <span class="bg-slate-100 text-slate-600 text-xs font-semibold px-3 py-1 rounded-full">الدرس ${lesson.id} من 37</span>
+                <span class="${isDone ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} text-xs font-bold px-3 py-1 rounded-full">
+                  ${isDone ? '✓ تم إتقان الدرس (25/25 نقطة)' : '⏳ النقاط المتاحة: 25 نقطة'}
+                </span>
+              </div>
+              <button type="button" onclick="switchTab('qbank')" class="text-xs font-extrabold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 px-3 py-1 rounded-full transition">
+                أسئلة بلوم للوحدة ←
+              </button>
+            </div>
+            <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-2">${lesson.title}</h2>
+          </div>
+
+          ${foundationalBanner}
+
+          <!-- 4 Analytical Sub-Tabs -->
+          <div class="space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-sm md:text-base font-extrabold text-slate-900">محاور الدرس التحليلية الأربعة</h3>
+              <span class="text-[11px] text-slate-500">اختر المحور لاستعراض تفاصيله</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+              <button type="button" onclick="switchLessonSubTab('info')" id="subtab-btn-info" class="lesson-subtab-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition bg-moe-dark text-white shadow-sm flex items-center justify-center gap-1.5">
+                <span>📜</span><span>أهم المعلومات</span>
+              </button>
+              <button type="button" onclick="switchLessonSubTab('achievements')" id="subtab-btn-achievements" class="lesson-subtab-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition text-slate-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
+                <span>🏆</span><span>أهم الإنجازات</span>
+              </button>
+              <button type="button" onclick="switchLessonSubTab('traits')" id="subtab-btn-traits" class="lesson-subtab-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition text-slate-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
+                <span>👑</span><span>الصفات والمميزات</span>
+              </button>
+              <button type="button" onclick="switchLessonSubTab('notes')" id="subtab-btn-notes" class="lesson-subtab-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition text-slate-700 hover:bg-white/70 flex items-center justify-center gap-1.5">
+                <span>💡</span><span>ملاحظات مهمة</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Key Info -->
+            <div id="subpanel-info" class="lesson-subpanel grid grid-cols-1 gap-3">
+              ${lesson.info.map(item => `
+                <div class="bg-white rounded-2xl p-4 border-r-4 border-r-moe-dark border border-slate-200 shadow-sm">
+                  <h4 class="text-xs md:text-sm font-extrabold text-moe-dark mb-1.5">${item.title}</h4>
+                  <p class="text-xs md:text-sm text-slate-700 leading-7">${item.text}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Panel 2: Key Achievements -->
+            <div id="subpanel-achievements" class="lesson-subpanel hidden grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${lesson.achievements.map((item, i) => `
+                <div class="bg-emerald-50/50 rounded-2xl p-4 border border-emerald-200 shadow-sm">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="w-6 h-6 rounded-lg bg-emerald-700 text-white text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+                    <h4 class="text-xs md:text-sm font-extrabold text-slate-900">${item.title}</h4>
+                  </div>
+                  <p class="text-xs md:text-sm text-slate-700 leading-6">${item.text}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Panel 3: Traits / Values -->
+            <div id="subpanel-traits" class="lesson-subpanel hidden grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${lesson.traits.map(item => `
+                <div class="bg-amber-50/50 rounded-2xl p-4 border border-amber-200 shadow-sm">
+                  <h4 class="text-xs md:text-sm font-extrabold text-amber-900 mb-1.5 flex items-center gap-1.5">
+                    <span class="text-amber-600">✦</span> ${item.title}
+                  </h4>
+                  <p class="text-xs md:text-sm text-slate-700 leading-6">${item.text}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- Panel 4: Exam Notes -->
+            <div id="subpanel-notes" class="lesson-subpanel hidden bg-gradient-to-l from-slate-900 to-moe-dark text-white rounded-2xl p-5 space-y-3 shadow">
+              <div class="text-xs font-bold text-amber-300 flex items-center gap-2">
+                <span>📌</span> مفاتيح التحصيل العلمي والتركيز للاختبارات
+              </div>
+              <ul class="space-y-2.5">
+                ${lesson.notes.map(note => `
+                  <li class="flex items-start gap-2.5 text-xs md:text-sm text-emerald-50 bg-white/10 p-3 rounded-xl border border-white/10 leading-6">
+                    <span class="text-amber-300 font-bold shrink-0">✔</span>
+                    <span>${note}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Interactive Check Quiz -->
+          <div class="bg-gradient-to-br from-emerald-50/80 to-amber-50/50 rounded-2xl p-5 border border-emerald-300/70">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm md:text-base font-extrabold text-moe-dark flex items-center gap-2">
+                <span>⚡</span> التحقق التفاعلي من الفهم (مزامنة سحابية)
+              </h3>
+              <span class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg">+25 نقطة</span>
+            </div>
+
+            <form onsubmit="submitLessonQuiz(event, ${lesson.id})" class="space-y-4">
+              <div class="bg-white p-4 rounded-xl border border-slate-200">
+                <p class="text-xs md:text-sm font-bold text-slate-800 mb-2.5">${lesson.quiz.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${lesson.quiz.options.map((opt, oIdx) => `
+                    <label class="flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 hover:bg-emerald-50 cursor-pointer text-xs font-semibold">
+                      <input type="radio" name="lesson_quiz_opt" value="${oIdx}" required class="accent-moe-dark" />
+                      <span>${opt}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="bg-moe-dark hover:bg-moe-primary text-white text-xs md:text-sm font-bold px-6 py-3 rounded-xl shadow transition">
+                  تحقق من الإجابة وارصد النقاط
+                </button>
+                ${nextLesson ? `
+                  <button type="button" onclick="renderLessonViewer(${nextLesson.id})" class="text-xs font-bold text-moe-dark hover:underline">
+                    الانتقال للدرس التالي ←
+                  </button>
+                ` : `
+                  <button type="button" onclick="openFinalAssessment()" class="text-xs font-bold text-amber-800 hover:underline">
+                    الانتقال لتقويم ${unit.shortTitle} ←
+                  </button>
+                `}
+              </div>
+            </form>
+          </div>
+
+          <!-- Lesson Prev / Next Quick Footer -->
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs font-bold">
+            ${prevLesson ? `
+              <button type="button" onclick="renderLessonViewer(${prevLesson.id})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+                → الدرس السابق: ${prevLesson.badge}
+              </button>
+            ` : `<span></span>`}
+            ${nextLesson ? `
+              <button type="button" onclick="renderLessonViewer(${nextLesson.id})" class="px-4 py-2 rounded-xl bg-moe-light hover:bg-emerald-100 text-moe-dark border border-emerald-200 transition">
+                الدرس التالي: ${nextLesson.badge} ←
+              </button>
+            ` : `
+              <button type="button" onclick="switchTab('qbank')" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition">
+                اختبار الوحدة في بنك بلوم ←
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== BLOOM QUESTION BANK & ADAPTIVE NAVIGATION ====================
+    function changeQBankUnit(val) {
+      qbankUnitId = parseInt(val, 10) || 1;
+      qbankCurrentIndex = 0;
+      renderQBank();
+    }
+
+    function setBloomFilter(levelId) {
+      bloomFilter = levelId;
+      qbankCurrentIndex = 0;
+      renderQBank();
+    }
+
+    function jumpToQuestion(idx) {
+      qbankCurrentIndex = idx;
+      renderQBank();
+    }
+
+    function stepQuestion(delta) {
+      const unit = COURSE_UNITS.find(u => u.unitId === qbankUnitId) || COURSE_UNITS[0];
+      const allQs = buildUnitBloomBank(unit);
+      const filtered = bloomFilter === 'all' ? allQs : allQs.filter(q => q.bloom === bloomFilter);
+      if (filtered.length === 0) return;
+      qbankCurrentIndex = Math.max(0, Math.min(filtered.length - 1, qbankCurrentIndex + delta));
+      renderQBank();
+    }
+
+    function toggleFlagQuestion(qId) {
+      qbankFlagged[qId] = !qbankFlagged[qId];
+      renderQBank();
+      showToast(qbankFlagged[qId] ? 'تم تعليم السؤال للمراجعة.' : 'تمت إزالة علامة المراجعة.', 'success');
+    }
+
+    function revealQuestionHint(qId) {
+      qbankHintShown[qId] = true;
+      renderQBank();
+    }
+
+    function answerBankQuestion(qId, optIdx, isCorrect, bloomId) {
+      const prevAnswered = qbankAnswers[qId] !== undefined;
+      qbankAnswers[qId] = optIdx;
+
+      const stu = getActiveStudent();
+      if (stu) {
+        if (!stu.bloomStats) stu.bloomStats = {};
+        if (!stu.bloomStats[bloomId]) stu.bloomStats[bloomId] = { correct: 0, total: 0 };
+        if (!prevAnswered) {
+          stu.bloomStats[bloomId].total += 1;
+          if (isCorrect) {
+            stu.bloomStats[bloomId].correct += 1;
+            const bonus = (learningTrack === 'enrichment' && !qbankHintShown[qId]) ? 2 : 1;
+            stu.participation = Math.min(20, Number(stu.participation) + bonus);
+          }
+          saveState();
+        }
+      }
+
+      renderQBank();
+      if (isCorrect) {
+        showToast('إجابة صحيحة وتغذية راجعة موفقة!', 'success');
+      } else {
+        showToast('راجع التغذية الراجعة والملخص للتصحيح والاستفادة.', 'warning');
+      }
+    }
+
+    function renderQBank() {
+      const selectEl = document.getElementById('qbank-unit-select');
+      const filterBar = document.getElementById('bloom-filter-bar');
+      const stripEl = document.getElementById('qbank-numbers-strip');
+      const cardEl = document.getElementById('qbank-question-card');
+      const countEl = document.getElementById('qbank-answered-count');
+      if (!selectEl || !filterBar || !stripEl || !cardEl) return;
+
+      selectEl.innerHTML = COURSE_UNITS.map(u =>
+        `<option value="${u.unitId}" ${u.unitId === qbankUnitId ? 'selected' : ''}>${u.title}</option>`
+      ).join('');
+
+      const unit = COURSE_UNITS.find(u => u.unitId === qbankUnitId) || COURSE_UNITS[0];
+      const allQs = buildUnitBloomBank(unit);
+
+      const answeredInUnit = allQs.filter(q => qbankAnswers[q.id] !== undefined).length;
+      if (countEl) countEl.textContent = `${answeredInUnit} / ${allQs.length}`;
+
+      filterBar.innerHTML = `
+        <button type="button" onclick="setBloomFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border transition ${
+          bloomFilter === 'all' ? 'bg-moe-dark text-white border-moe-dark' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+        }">الكل (6)</button>
+        ${BLOOM_LEVELS.map(b => `
+          <button type="button" onclick="setBloomFilter('${b.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+            bloomFilter === b.id ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : `${b.badgeClass} hover:opacity-90`
+          }">
+            <span class="w-2 h-2 rounded-full ${bloomFilter === b.id ? 'bg-amber-300' : b.dotClass}"></span>
+            <span>${b.name}</span>
+          </button>
+        `).join('')}
+      `;
+
+      const filtered = bloomFilter === 'all' ? allQs : allQs.filter(q => q.bloom === bloomFilter);
+      if (filtered.length === 0) {
+        cardEl.innerHTML = `<div class="text-center text-sm text-slate-500 py-6">لا توجد أسئلة مطابقة للفلتر المحدد.</div>`;
+        return;
+      }
+
+      if (qbankCurrentIndex >= filtered.length) qbankCurrentIndex = 0;
+      const q = filtered[qbankCurrentIndex];
+      const bloomMeta = BLOOM_LEVELS.find(b => b.id === q.bloom) || BLOOM_LEVELS[0];
+      const selectedOpt = qbankAnswers[q.id];
+      const isAnswered = selectedOpt !== undefined;
+      const isCorrect = isAnswered && selectedOpt === q.correctIndex;
+      const isFlagged = Boolean(qbankFlagged[q.id]);
+      const hintVisible = Boolean(qbankHintShown[q.id]) || learningTrack === 'foundational';
+
+      stripEl.innerHTML = filtered.map((item, idx) => {
+        const ans = qbankAnswers[item.id] !== undefined;
+        const flg = Boolean(qbankFlagged[item.id]);
+        const isCurr = idx === qbankCurrentIndex;
+        let colorCls = 'bg-white text-slate-700 border-slate-300';
+        if (flg) colorCls = 'bg-amber-400 text-slate-950 border-amber-500';
+        else if (ans) colorCls = 'bg-emerald-600 text-white border-emerald-700';
+
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})" class="w-9 h-9 rounded-xl border text-xs font-extrabold transition flex items-center justify-center ${colorCls} ${
+            isCurr ? 'ring-2 ring-offset-2 ring-moe-dark scale-105' : ''
+          }">${idx + 1}</button>
+        `;
+      }).join('');
+
+      cardEl.innerHTML = `
+        <div class="space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold border ${bloomMeta.badgeClass}">
+                مستوى بلوم: ${bloomMeta.name} (${bloomMeta.group === 'higher' ? 'مهارات عليا' : 'مهارات أساسية'})
+              </span>
+              <span class="bg-slate-100 text-slate-700 text-xs font-bold px-3 py-1 rounded-full">${q.typeLabel}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="revealQuestionHint('${q.id}')" class="text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1.5 rounded-xl transition">
+                💡 تلميح ذكي
+              </button>
+              <button type="button" onclick="toggleFlagQuestion('${q.id}')" class="text-xs font-bold px-3 py-1.5 rounded-xl border transition ${
+                isFlagged ? 'bg-amber-400 text-slate-950 border-amber-500' : 'bg-slate-50 hover:bg-slate-100 text-slate-700 border-slate-300'
+              }">
+                ${isFlagged ? '🚩 مُعلّم للمراجعة' : '🏳️ علّم للمراجعة'}
+              </button>
+            </div>
+          </div>
+
+          ${learningTrack === 'foundational' ? `
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 text-xs text-sky-950 leading-6">
+              <strong>📘 ملخص مبسط قبل الإجابة:</strong> ${q.summary}
+            </div>
+          ` : ''}
+
+          ${hintVisible ? `
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3.5 text-xs text-amber-950 leading-6">
+              ${q.hint}
+            </div>
+          ` : ''}
+
+          <div>
+            <div class="text-xs font-bold text-slate-400 mb-1">السؤال ${qbankCurrentIndex + 1} من ${filtered.length}</div>
+            <h3 class="text-base md:text-lg font-extrabold text-slate-900 leading-8">${q.prompt}</h3>
+          </div>
+
+          <div class="space-y-2.5">
+            ${q.options.map((opt, idx) => {
+              let optStyle = 'bg-slate-50 hover:bg-emerald-50/70 border-slate-200 text-slate-800';
+              if (isAnswered) {
+                if (idx === q.correctIndex) optStyle = 'bg-emerald-100 border-emerald-600 text-emerald-950 ring-1 ring-emerald-600';
+                else if (idx === selectedOpt) optStyle = 'bg-rose-100 border-rose-500 text-rose-950';
+              }
+              return `
+                <button type="button" onclick="answerBankQuestion('${q.id}', ${idx}, ${idx === q.correctIndex}, '${q.bloom}')" class="w-full text-right p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 text-xs md:text-sm font-bold ${optStyle}">
+                  <span>${opt}</span>
+                  <span class="text-xs shrink-0">${isAnswered && idx === q.correctIndex ? '✓ صحيح' : (isAnswered && idx === selectedOpt ? '✕' : '')}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${isAnswered ? `
+            <div class="rounded-2xl p-4 border text-xs md:text-sm leading-7 ${
+              isCorrect ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-amber-50 border-amber-300 text-amber-950'
+            }">
+              <div class="font-extrabold mb-1">${isCorrect ? '🌟 تغذية راجعة إيجابية:' : '🧭 تغذية راجعة توجيهية:'}</div>
+              <p>${isCorrect ? q.feedback : `${q.feedback} — ${q.summary}`}</p>
+            </div>
+          ` : ''}
+
+          <!-- Prev / Next Question Buttons -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button type="button" onclick="stepQuestion(-1)" ${qbankCurrentIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 text-xs font-extrabold transition">
+              → السؤال السابق
+            </button>
+            <button type="button" onclick="stepQuestion(1)" ${qbankCurrentIndex === filtered.length - 1 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-moe-dark hover:bg-moe-primary disabled:opacity-40 text-white text-xs font-extrabold transition">
+              السؤال التالي ←
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function switchLessonSubTab(tabKey) {
+      ['info', 'achievements', 'traits', 'notes'].forEach(key => {
+        const panel = document.getElementById(`subpanel-${key}`);
+        const btn = document.getElementById(`subtab-btn-${key}`);
+        if (panel) panel.classList.toggle('hidden', key !== tabKey);
+        if (btn) {
+          if (key === tabKey) {
+            btn.className = 'lesson-subtab-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition bg-moe-dark text-white shadow-sm flex items-center justify-center gap-1.5';
+          } else {
+            btn.className = 'lesson-subtab-btn py-2.5 px-3 rounded-xl text-xs font-extrabold transition text-slate-700 hover:bg-white/70 flex items-center justify-center gap-1.5';
+          }
+        }
+      });
+    }
+
+    function submitLessonQuiz(e, lessonId) {
+      e.preventDefault();
+      const selectedInput = e.target.querySelector('input[name="lesson_quiz_opt"]:checked');
+      if (!selectedInput) return;
+
+      const selectedVal = parseInt(selectedInput.value, 10);
+      const unit = getActiveUnit();
+      const lesson = unit.lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      if (selectedVal !== lesson.quiz.answer) {
+        showToast('إجابة غير صحيحة، راجع محاور الدرس وحاول مرة أخرى!', 'warning');
+        return;
+      }
+
+      const stu = getActiveStudent();
+      if (!stu) {
+        showToast('إجابة صحيحة! سجّل الدخول كطالب من بوابة الطالب لرصد النقاط في سجلك.', 'success');
+        return;
+      }
+
+      if (!Array.isArray(stu.completedLessons)) stu.completedLessons = [];
+      if (!stu.completedLessons.includes(lessonId)) {
+        stu.completedLessons.push(lessonId);
+        stu.participation = Math.min(20, Number(stu.participation) + 1);
+        saveState();
+        refreshAllUI();
+        showToast('أحسنت! تم إتقان الدرس ورصد +25 نقطة وتحديث سجل المشاركة.', 'success');
+      } else {
+        showToast('إجابة صحيحة! هذا الدرس مُتقن ومسجل مسبقاً في ملفك.', 'success');
+      }
+    }
+
+    function openFinalAssessment() {
+      isViewingFinalExam = true;
+      renderLessonsSidebar();
+      const unit = getActiveUnit();
+      const container = document.getElementById('lesson-viewer-container');
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="bg-amber-100 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full">${unit.shortTitle}</span>
+              <h2 class="text-xl md:text-2xl font-black text-slate-900 mt-2">${unit.examTitle}</h2>
+              <p class="text-xs text-slate-500 mt-1">أجب عن جميع أسئلة التقويم الختامي لرصد درجتك مباشرة في سجل الاختبارات.</p>
+            </div>
+            <button type="button" onclick="renderLessonViewer(${unit.lessons[0].id})" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl transition">
+              العودة لدروس الوحدة ←
+            </button>
+          </div>
+
+          <form onsubmit="submitFinalExam(event, ${unit.unitId})" class="space-y-4">
+            ${unit.finalExam.map((item, idx) => `
+              <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5">
+                <p class="text-sm font-extrabold text-slate-900">${item.q}</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${item.options.map((opt, oIdx) => `
+                    <label class="flex items-center gap-2 p-2.5 rounded-xl bg-white border border-slate-200 hover:border-moe-primary cursor-pointer text-xs font-bold">
+                      <input type="radio" name="final_q_${idx}" value="${oIdx}" required class="accent-moe-dark" />
+                      <span>${opt}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+
+            <button type="submit" class="w-full bg-gradient-to-l from-moe-dark to-emerald-700 hover:from-emerald-900 hover:to-emerald-800 text-white font-extrabold py-3.5 rounded-2xl shadow transition">
+              اعتماد إجابات التقويم الختامي ورصد النتيجة
+            </button>
+          </form>
+        </div>
+      `;
+    }
+
+    function submitFinalExam(e, unitId) {
+      e.preventDefault();
+      const unit = COURSE_UNITS.find(u => u.unitId === unitId) || getActiveUnit();
+      let correctCount = 0;
+
+      unit.finalExam.forEach((item, idx) => {
+        const chosen = e.target.querySelector(`input[name="final_q_${idx}"]:checked`);
+        if (chosen && parseInt(chosen.value, 10) === item.answer) {
+          correctCount++;
+        }
+      });
+
+      const totalQ = unit.finalExam.length;
+      const stu = getActiveStudent();
+      if (!stu) {
+        showToast(`حصلت على ${correctCount} من ${totalQ}. سجّل الدخول كطالب لحفظ الدرجة في سجلك!`, 'success');
+        return;
+      }
+
+      if (!Array.isArray(stu.completedUnitsExams)) stu.completedUnitsExams = [];
+      if (!stu.completedUnitsExams.includes(unitId)) {
+        stu.completedUnitsExams.push(unitId);
+        const earnedExamPts = Math.round((correctCount / totalQ) * 10);
+        stu.exams = Math.min(60, Number(stu.exams) + earnedExamPts);
+        saveState();
+        refreshAllUI();
+        showToast(`تم رصد نتيجة التقويم (${correctCount}/${totalQ}) وإضافة +${earnedExamPts} درجات لسجل الاختبارات!`, 'success');
+      } else {
+        showToast(`نتيجتك: ${correctCount}/${totalQ}. تم رصد درجة تقويم هذه الوحدة مسبقاً.`, 'success');
+      }
+    }
+
+    // ==================== STUDENT PORTAL ====================
+    function populateStudentSelects() {
+      const loginSelect = document.getElementById('student-select-dropdown');
+      const certSelect = document.getElementById('cert-student-select');
+
+      const optionsHtml = appState.students.length
+        ? appState.students.map(s => `<option value="${s.id}">${s.name} (${s.className})</option>`).join('')
+        : `<option value="">لا يوجد طلاب مسجلون حالياً</option>`;
+
+      const certOptionsHtml = appState.students.length
+        ? appState.students.map(s => `<option value="${s.id}">${s.name} — ${s.className}</option>`).join('')
+        : `<option value="">لا يوجد طلاب مسجلون</option>`;
+
+      loginSelect.innerHTML = optionsHtml;
+      certSelect.innerHTML = certOptionsHtml;
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const stuId = document.getElementById('student-select-dropdown').value;
+      const pin = document.getElementById('student-pin-input').value.trim();
+
+      const stu = appState.students.find(s => s.id === stuId);
+      if (!stu) {
+        showToast('يرجى اختيار طالب من القائمة.', 'error');
+        return;
+      }
+      if (stu.pin !== pin) {
+        showToast('الرمز السري غير صحيح! حفاظاً على الخصوصية لا يمكن فتح السجل.', 'error');
+        return;
+      }
+
+      currentStudentId = stu.id;
+      document.getElementById('student-pin-input').value = '';
+      document.getElementById('active-student-pill').classList.remove('hidden');
+      document.getElementById('active-student-pill').classList.add('flex');
+      document.getElementById('header-student-name').textContent = stu.name;
+      document.getElementById('lesson-login-notice').classList.add('hidden');
+
+      renderUnitsSelector();
+      renderLessonsSidebar();
+      renderStudentPortal();
+      showToast(`مرحباً بك يا ${stu.name} في بوابتك السحابية الخاصة.`, 'success');
+    }
+
+    function logoutStudent() {
+      currentStudentId = null;
+      document.getElementById('active-student-pill').classList.add('hidden');
+      document.getElementById('active-student-pill').classList.remove('flex');
+      document.getElementById('lesson-login-notice').classList.remove('hidden');
+      renderUnitsSelector();
+      renderLessonsSidebar();
+      renderStudentPortal();
+      showToast('تم تسجيل الخروج بنجاح لحماية خصوصية بياناتك.', 'success');
+    }
+
+    function calculateGradeLabel(total) {
+      if (total >= 90) return 'ممتاز مرتفع';
+      if (total >= 80) return 'ممتاز';
+      if (total >= 70) return 'جيد جداً';
+      if (total >= 60) return 'جيد';
+      return 'يحتاج متابعة';
+    }
+
+    function getStudentBadges(stu) {
+      const total = Number(stu.coursework) + Number(stu.participation) + Number(stu.exams);
+      const completedLen = (stu.completedLessons || []).length;
+      const badges = [];
+      if (completedLen >= 15) {
+        badges.push({ title: 'سفير التاريخ الوطني', desc: `أتم ${completedLen} درساً من المقرر`, icon: '★', color: 'bg-emerald-50 border-emerald-300 text-moe-dark' });
+      }
+      if (stu.participation >= 18) {
+        badges.push({ title: 'شعلة التفاعل الرقمي', desc: 'تفاعل ومشاركة متميزة', icon: '⚡', color: 'bg-amber-50 border-amber-300 text-amber-900' });
+      }
+      if (stu.coursework >= 18) {
+        badges.push({ title: 'فارس أعمال السنة', desc: 'انضباط عالٍ في الواجبات', icon: '🏅', color: 'bg-sky-50 border-sky-300 text-sky-900' });
+      }
+      if (total >= 90) {
+        badges.push({ title: 'متفوق الاختبارات', desc: 'تقدير ممتاز في المجموع العام', icon: '👑', color: 'bg-purple-50 border-purple-300 text-purple-900' });
+      }
+      return badges;
+    }
+
+    function renderStudentPortal() {
+      populateStudentSelects();
+      const stu = getActiveStudent();
+
+      if (!stu) {
+        document.getElementById('student-login-view').classList.remove('hidden');
+        document.getElementById('student-dashboard-view').classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('student-login-view').classList.add('hidden');
+      document.getElementById('student-dashboard-view').classList.remove('hidden');
+
+      const total = Number(stu.coursework) + Number(stu.participation) + Number(stu.exams);
+      const completedLessons = stu.completedLessons || [];
+
+      document.getElementById('stu-avatar-letter').textContent = stu.name.charAt(0);
+      document.getElementById('stu-dash-name').textContent = stu.name;
+      document.getElementById('stu-dash-class').textContent = stu.className;
+      document.getElementById('stu-dash-id').textContent = stu.id;
+
+      document.getElementById('stu-grade-coursework').textContent = stu.coursework;
+      document.getElementById('stu-bar-coursework').style.width = `${(stu.coursework / 20) * 100}%`;
+
+      document.getElementById('stu-grade-participation').textContent = stu.participation;
+      document.getElementById('stu-bar-participation').style.width = `${(stu.participation / 20) * 100}%`;
+
+      document.getElementById('stu-grade-exams').textContent = stu.exams;
+      document.getElementById('stu-bar-exams').style.width = `${(stu.exams / 60) * 100}%`;
+
+      document.getElementById('stu-grade-total').textContent = total;
+      document.getElementById('stu-grade-label').textContent = calculateGradeLabel(total);
+      document.getElementById('stu-interaction-pts').textContent = `${completedLessons.length} / 37 درساً`;
+
+      document.getElementById('stu-teacher-note').textContent = stu.note || 'واصل اجتهادك وتفاعلك المتميز في المنصة.';
+
+      // Render Bloom diagnostic breakdown
+      renderStudentBloomDiagnostic(stu);
+
+      // Render 6 units progress cards
+      const unitsGrid = document.getElementById('stu-units-progress-grid');
+      unitsGrid.innerHTML = COURSE_UNITS.map(u => {
+        const uIds = u.lessons.map(l => l.id);
+        const done = uIds.filter(id => completedLessons.includes(id)).length;
+        const pct = Math.round((done / u.lessons.length) * 100);
+        return `
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+            <div class="flex items-center justify-between text-xs font-extrabold mb-1">
+              <span class="text-moe-dark">${u.shortTitle}</span>
+              <span class="text-amber-700">${pct}%</span>
+            </div>
+            <div class="text-xs font-bold text-slate-800 mb-2 line-clamp-1">${u.title.replace(/^الوحدة [^:]+:\s*/, '')}</div>
+            <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+              <div class="bg-moe-primary h-full rounded-full" style="width: ${pct}%"></div>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-1.5">المنجز: ${done} من ${u.lessons.length} دروس</div>
+          </div>
+        `;
+      }).join('');
+
+      const badges = getStudentBadges(stu);
+      const badgesEl = document.getElementById('stu-badges-container');
+      if (badges.length === 0) {
+        badgesEl.innerHTML = `<div class="col-span-2 text-xs text-slate-500 bg-slate-50 p-4 rounded-xl">أكمل دروس الوحدات وشارك في الأنشطة للحصول على أوسمة التميز!</div>`;
+      } else {
+        badgesEl.innerHTML = badges.map(b => `
+          <div class="p-3 rounded-xl border ${b.color} flex items-center gap-2.5">
+            <span class="text-xl">${b.icon}</span>
+            <div>
+              <div class="text-xs font-extrabold">${b.title}</div>
+              <div class="text-[10px] opacity-80">${b.desc}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function computeBloomSummary(stu) {
+      const stats = stu.bloomStats || {};
+      const baseRatio = Math.min(1, ((stu.completedLessons || []).length / 37) + ((Number(stu.exams) || 0) / 120));
+
+      let lowerCorrect = 0, lowerTotal = 0;
+      let higherCorrect = 0, higherTotal = 0;
+
+      const levels = BLOOM_LEVELS.map(b => {
+        const rec = stats[b.id];
+        let pct = 0;
+        if (rec && rec.total > 0) {
+          pct = Math.round((rec.correct / rec.total) * 100);
+        } else {
+          const weight = b.group === 'lower' ? 1.0 : 0.85;
+          pct = Math.min(100, Math.round(baseRatio * 100 * weight));
+        }
+
+        if (b.group === 'lower') {
+          lowerCorrect += pct;
+          lowerTotal += 100;
+        } else {
+          higherCorrect += pct;
+          higherTotal += 100;
+        }
+        return { ...b, pct };
+      });
+
+      const lowerAvg = lowerTotal ? Math.round((lowerCorrect / lowerTotal) * 100) : 0;
+      const higherAvg = higherTotal ? Math.round((higherCorrect / higherTotal) * 100) : 0;
+      return { levels, lowerAvg, higherAvg };
+    }
+
+    function renderStudentBloomDiagnostic(stu) {
+      const grid = document.getElementById('stu-bloom-breakdown-grid');
+      const badge = document.getElementById('stu-bloom-insight-badge');
+      if (!grid) return;
+
+      const { levels, lowerAvg, higherAvg } = computeBloomSummary(stu);
+      if (badge) {
+        badge.textContent = `المهارات الأساسية: ${lowerAvg}% • المهارات العليا: ${higherAvg}%`;
+      }
+
+      grid.innerHTML = levels.map(lvl => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${lvl.badgeClass}">${lvl.name}</span>
+            <span class="text-xs font-black text-slate-800">${lvl.pct}%</span>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div class="${lvl.dotClass} h-full rounded-full transition-all duration-500" style="width: ${lvl.pct}%"></div>
+          </div>
+          <div class="text-[10px] text-slate-500 mt-1">${lvl.group === 'higher' ? 'مستوى تفكير عليا' : 'مستوى معرفي تأسيسي'}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== TEACHER DASHBOARD ====================
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('teacher-pin-input').value.trim();
+      if (pin === appState.teacherPin) {
+        isTeacherUnlocked = true;
+        document.getElementById('teacher-pin-input').value = '';
+        document.getElementById('teacher-lock-view').classList.add('hidden');
+        document.getElementById('teacher-panel-view').classList.remove('hidden');
+        renderTeacherTable();
+        showToast('تم فتح لوحة تحكم المعلم السحابية بنجاح.', 'success');
+      } else {
+        showToast('رمز مرور المعلم غير صحيح.', 'error');
+      }
+    }
+
+    function lockTeacherPanel() {
+      isTeacherUnlocked = false;
+      document.getElementById('teacher-lock-view').classList.remove('hidden');
+      document.getElementById('teacher-panel-view').classList.add('hidden');
+    }
+
+    function changeTeacherPin() {
+      const newPin = document.getElementById('update-teacher-pin').value.trim();
+      if (newPin.length < 4) {
+        showToast('يجب أن يتكون الرمز الجديد من 4 أرقام أو أحرف على الأقل.', 'warning');
+        return;
+      }
+      appState.teacherPin = newPin;
+      saveState();
+      document.getElementById('update-teacher-pin').value = '';
+      showToast('تم تحديث رمز مرور المعلم ومزامنته سحابياً.', 'success');
+    }
+
+    function addSingleStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-stu-name').value.trim();
+      const className = document.getElementById('new-stu-class').value.trim();
+      const id = document.getElementById('new-stu-id').value.trim();
+      const pin = document.getElementById('new-stu-pin').value.trim();
+
+      if (appState.students.some(s => s.id === id)) {
+        showToast('الرقم التعريفي مسجل لطالب آخر، اختر رقماً مختلفاً.', 'error');
+        return;
+      }
+
+      appState.students.push({
+        id,
+        name,
+        className,
+        pin,
+        coursework: 0,
+        participation: 0,
+        exams: 0,
+        completedLessons: [],
+        completedUnitsExams: [],
+        note: ''
+      });
+
+      appState.demoMode = false;
+      saveState();
+      renderTeacherTable();
+      populateStudentSelects();
+      e.target.reset();
+      document.getElementById('new-stu-class').value = className;
+      showToast(`تم تسجيل الطالب (${name}) ومزامنته سحابياً.`, 'success');
+    }
+
+    function addBulkStudents() {
+      const rawText = document.getElementById('bulk-students-text').value;
+      const className = document.getElementById('bulk-students-class').value.trim() || 'أول ثانوي - أ';
+      const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length > 1);
+
+      if (lines.length === 0) {
+        showToast('يرجى لصق اسم واحد على الأقل في المربع.', 'warning');
+        return;
+      }
+
+      let baseNum = 100 + appState.students.length + 1;
+      lines.forEach((name, idx) => {
+        const code = baseNum + idx;
+        appState.students.push({
+          id: `ST-${code}`,
+          name,
+          className,
+          pin: `${1000 + code}`,
+          coursework: 0,
+          participation: 0,
+          exams: 0,
+          completedLessons: [],
+          completedUnitsExams: [],
+          note: ''
+        });
+      });
+
+      appState.demoMode = false;
+      saveState();
+      document.getElementById('bulk-students-text').value = '';
+      renderTeacherTable();
+      populateStudentSelects();
+      showToast(`تم تسجيل ${lines.length} طلاب دفعة واحدة وتوليد رموزهم ومزامنتها.`, 'success');
+    }
+
+    function updateStudentField(id, field, value) {
+      const stu = appState.students.find(s => s.id === id);
+      if (!stu) return;
+
+      if (field === 'coursework') stu.coursework = Math.max(0, Math.min(20, Number(value) || 0));
+      else if (field === 'participation') stu.participation = Math.max(0, Math.min(20, Number(value) || 0));
+      else if (field === 'exams') stu.exams = Math.max(0, Math.min(60, Number(value) || 0));
+      else if (field === 'note') stu.note = value;
+
+      saveState();
+      renderTeacherTable();
+    }
+
+    function deleteStudent(id) {
+      appState.students = appState.students.filter(s => s.id !== id);
+      if (currentStudentId === id) logoutStudent();
+      saveState();
+      renderTeacherTable();
+      populateStudentSelects();
+      showToast('تم حذف سجل الطالب ومزامنة التحديث.', 'warning');
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById('teacher-students-tbody');
+      const query = (document.getElementById('teacher-search-student').value || '').trim().toLowerCase();
+
+      const filtered = appState.students.filter(s =>
+        s.name.toLowerCase().includes(query) ||
+        s.className.toLowerCase().includes(query) ||
+        s.id.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">لا توجد بيانات طلاب مطابقة. يمكنك إضافة طلاب أو تحميل البيانات التجريبية.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(stu => {
+        const total = Number(stu.coursework) + Number(stu.participation) + Number(stu.exams);
+        const label = calculateGradeLabel(total);
+        const doneCount = (stu.completedLessons || []).length;
+        const bloomSum = computeBloomSummary(stu);
+        return `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="py-3 px-3">
+              <div class="font-extrabold text-slate-900">${stu.name}</div>
+              <div class="text-[11px] text-slate-500">${stu.className} • <span class="font-mono">${stu.id}</span></div>
+            </td>
+            <td class="py-3 px-2 text-center">
+              <span class="bg-slate-100 border border-slate-200 px-2 py-1 rounded font-mono font-bold text-slate-700">${stu.pin}</span>
+            </td>
+            <td class="py-3 px-2 text-center">
+              <span class="bg-emerald-50 text-moe-dark border border-emerald-200 px-2 py-0.5 rounded-full font-bold text-[11px]">${doneCount} / 37</span>
+            </td>
+            <td class="py-3 px-2 text-center">
+              <div class="text-[11px] font-extrabold text-sky-800">دنيا: ${bloomSum.lowerAvg}%</div>
+              <div class="text-[11px] font-extrabold text-purple-800">عليا: ${bloomSum.higherAvg}%</div>
+            </td>
+            <td class="py-3 px-2 text-center">
+              <input type="number" min="0" max="20" value="${stu.coursework}" onchange="updateStudentField('${stu.id}', 'coursework', this.value)" class="w-14 text-center rounded-lg border border-slate-300 py-1 font-bold focus:border-moe-primary focus:outline-none" />
+            </td>
+            <td class="py-3 px-2 text-center">
+              <input type="number" min="0" max="20" value="${stu.participation}" onchange="updateStudentField('${stu.id}', 'participation', this.value)" class="w-14 text-center rounded-lg border border-slate-300 py-1 font-bold focus:border-moe-primary focus:outline-none" />
+            </td>
+            <td class="py-3 px-2 text-center">
+              <input type="number" min="0" max="60" value="${stu.exams}" onchange="updateStudentField('${stu.id}', 'exams', this.value)" class="w-14 text-center rounded-lg border border-slate-300 py-1 font-bold focus:border-moe-primary focus:outline-none" />
+            </td>
+            <td class="py-3 px-2 text-center">
+              <div class="font-black text-sm text-moe-dark">${total}</div>
+              <div class="text-[10px] font-bold text-amber-700">${label}</div>
+            </td>
+            <td class="py-3 px-3">
+              <input type="text" value="${stu.note || ''}" placeholder="أضف ملاحظة..." onchange="updateStudentField('${stu.id}', 'note', this.value)" class="w-full min-w-[150px] rounded-lg border border-slate-200 px-2.5 py-1 text-xs focus:border-moe-primary focus:outline-none" />
+            </td>
+            <td class="py-3 px-3 text-center">
+              <div class="flex items-center justify-center gap-1">
+                <button onclick="openCertificateForStudent('${stu.id}')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 px-2 py-1 rounded-lg font-bold text-[11px]">شهادة</button>
+                <button onclick="printStudentReport('${stu.id}')" class="bg-emerald-100 hover:bg-emerald-200 text-moe-dark px-2 py-1 rounded-lg font-bold text-[11px]">تقرير</button>
+                <button onclick="deleteStudent('${stu.id}')" class="bg-rose-50 hover:bg-rose-100 text-rose-600 px-2 py-1 rounded-lg font-bold text-[11px]">حذف</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function loadDemoData() {
+      appState.students = JSON.parse(JSON.stringify(DEFAULT_DEMO_STUDENTS));
+      appState.demoMode = true;
+      saveState();
+      refreshAllUI();
+      showToast('تم تفعيل البيانات التجريبية النموذجية ومزامنتها.', 'success');
+    }
+
+    function confirmClearAllData() {
+      const btn = document.getElementById('btn-clear-data');
+      if (!clearConfirmPending) {
+        clearConfirmPending = true;
+        btn.textContent = 'اضغط مرة أخرى للتأكيد النهائي للمسح!';
+        setTimeout(() => {
+          clearConfirmPending = false;
+          btn.textContent = 'مسح جميع البيانات والبدء من الصفر';
+        }, 4000);
+        return;
+      }
+
+      appState.students = [];
+      appState.demoMode = false;
+      clearConfirmPending = false;
+      btn.textContent = 'مسح جميع البيانات والبدء من الصفر';
+      logoutStudent();
+      saveState();
+      refreshAllUI();
+      showToast('تم مسح جميع بيانات الطلاب والبدء بسجل نظيف.', 'warning');
+    }
+
+    // ==================== EXPORT / IMPORT & PRINTING ====================
+    function exportDataJSON() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const a = document.createElement('a');
+      a.href = dataStr;
+      a.download = `سجل_مقرر_التاريخ_ثانوية_الجيل_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast('تم تصدير النسخة الاحتياطية بصيغة JSON.', 'success');
+    }
+
+    function exportDataCSV() {
+      const headers = ['الرقم التعريفي', 'اسم الطالب', 'الفصل', 'الدروس المنجزة (من 37)', 'أعمال السنة (20)', 'المشاركة والتفاعل (20)', 'الاختبارات (60)', 'المجموع (100)', 'التقدير', 'ملاحظات المعلم'];
+      const rows = appState.students.map(s => {
+        const total = Number(s.coursework) + Number(s.participation) + Number(s.exams);
+        const doneCount = (s.completedLessons || []).length;
+        return [s.id, `"${s.name}"`, `"${s.className}"`, doneCount, s.coursework, s.participation, s.exams, total, `"${calculateGradeLabel(total)}"`, `"${s.note || ''}"`].join(',');
+      });
+      const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `كشف_الدرجات_أستاذ_عثمان_بريمة_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      showToast('تم تصدير كشف الدرجات بصيغة CSV/Excel.', 'success');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.students)) {
+            appState = parsed;
+            saveState();
+            refreshAllUI();
+            showToast('تم استيراد النسخة الاحتياطية ومزامنتها بنجاح.', 'success');
+          } else {
+            showToast('صيغة الملف غير صالحة.', 'error');
+          }
+        } catch (err) {
+          showToast('حدث خطأ أثناء قراءة الملف.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openCertificateForStudent(studentId) {
+      switchTab('certificates');
+      const select = document.getElementById('cert-student-select');
+      select.value = studentId;
+      updateCertificatePreview();
+    }
+
+    function updateCertificatePreview() {
+      const stuId = document.getElementById('cert-student-select').value;
+      const stu = appState.students.find(s => s.id === stuId);
+      const title = document.getElementById('cert-type-select').value;
+      const body = document.getElementById('cert-custom-text').value;
+      const dateStr = document.getElementById('cert-date-input').value;
+
+      document.getElementById('cert-prev-title').textContent = title;
+      document.getElementById('cert-prev-student').textContent = stu ? stu.name : 'اسم الطالب المكرم';
+      document.getElementById('cert-prev-class').textContent = stu ? `الصف: ${stu.className} • الرقم التعريفي: ${stu.id}` : 'الصف: المرحلة الثانوية';
+      document.getElementById('cert-prev-body').textContent = body;
+      document.getElementById('cert-prev-date').textContent = dateStr;
+    }
+
+    function printCertificate() {
+      const certHtml = document.getElementById('certificate-preview-wrapper').outerHTML;
+      const printArea = document.getElementById('print-area');
+      printArea.innerHTML = `<div dir="rtl" class="p-4">${certHtml}</div>`;
+      printArea.classList.remove('hidden');
+      window.print();
+      printArea.classList.add('hidden');
+    }
+
+    function printStudentReport(studentId) {
+      const stu = appState.students.find(s => s.id === studentId);
+      if (!stu) return;
+      const total = Number(stu.coursework) + Number(stu.participation) + Number(stu.exams);
+      const doneCount = (stu.completedLessons || []).length;
+      const printArea = document.getElementById('print-area');
+
+      printArea.innerHTML = `
+        <div dir="rtl" class="p-6 border-2 border-slate-800 rounded-2xl font-sans text-slate-900">
+          <div class="flex justify-between items-center border-b-2 border-emerald-800 pb-4 mb-6 text-xs font-bold">
+            <div>
+              <div>المملكة العربية السعودية</div>
+              <div>وزارة التعليم - إدارة التعليم بمنطقة الرياض</div>
+              <div>ثانوية الجيل التعليمية</div>
+            </div>
+            <div class="text-center">
+              <h1 class="text-lg font-black text-emerald-900">كشف متابعة درجات وأداء طالب</h1>
+              <div class="text-slate-500">مقرر التاريخ (نظام المسارات) • 6 وحدات</div>
+            </div>
+            <div class="text-left">
+              <div>معلم المادة: أستاذ عثمان بريمة بشير</div>
+              <div>التاريخ: ${new Date().toLocaleDateString('ar-SA')}</div>
+            </div>
+          </div>
+
+          <div class="bg-slate-100 p-4 rounded-xl mb-6 grid grid-cols-2 gap-4 text-sm">
+            <div><span class="text-slate-500">اسم الطالب:</span> <strong>${stu.name}</strong></div>
+            <div><span class="text-slate-500">الفصل:</span> <strong>${stu.className}</strong></div>
+            <div><span class="text-slate-500">الرقم التعريفي:</span> <strong>${stu.id}</strong></div>
+            <div><span class="text-slate-500">الدروس المنجزة:</span> <strong>${doneCount} من 37 درساً</strong></div>
+          </div>
+
+          <table class="w-full border-collapse border border-slate-400 text-sm mb-6">
+            <thead>
+              <tr class="bg-emerald-900 text-white">
+                <th class="border border-slate-400 p-2.5">بند التقييم</th>
+                <th class="border border-slate-400 p-2.5 text-center">الدرجة العظمى</th>
+                <th class="border border-slate-400 p-2.5 text-center">الدرجة المستحقة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="border border-slate-400 p-2.5 font-bold">أعمال السنة (الواجبات والمهام الأدائية)</td>
+                <td class="border border-slate-400 p-2.5 text-center">20</td>
+                <td class="border border-slate-400 p-2.5 text-center font-bold">${stu.coursework}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 p-2.5 font-bold">المشاركة والتفاعل الصفي والرقمي</td>
+                <td class="border border-slate-400 p-2.5 text-center">20</td>
+                <td class="border border-slate-400 p-2.5 text-center font-bold">${stu.participation}</td>
+              </tr>
+              <tr>
+                <td class="border border-slate-400 p-2.5 font-bold">الاختبارات والتقويمات الختامية للوحدات</td>
+                <td class="border border-slate-400 p-2.5 text-center">60</td>
+                <td class="border border-slate-400 p-2.5 text-center font-bold">${stu.exams}</td>
+              </tr>
+              <tr class="bg-amber-50 font-black">
+                <td class="border border-slate-400 p-2.5">المجموع الكلي والتقدير العام</td>
+                <td class="border border-slate-400 p-2.5 text-center">100</td>
+                <td class="border border-slate-400 p-2.5 text-center text-emerald-900">${total} (${calculateGradeLabel(total)})</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="border border-slate-300 p-4 rounded-xl mb-8 text-sm">
+            <strong class="block mb-1 text-emerald-900">ملاحظات وتوجيهات معلم المادة:</strong>
+            <p>${stu.note || 'أداء متميز وتفاعل إيجابي في المنصة التعليمية.'}</p>
+          </div>
+
+          <div class="flex justify-between text-xs font-bold pt-4">
+            <div>توقيع معلم المادة: أستاذ عثمان بريمة بشير</div>
+            <div>ختم واعتماد إدارة المدرسة</div>
+          </div>
+        </div>
+      `;
+
+      printArea.classList.remove('hidden');
+      window.print();
+      printArea.classList.add('hidden');
+    }
+
+    function printClassReport() {
+      const printArea = document.getElementById('print-area');
+      const rowsHtml = appState.students.map((s, i) => {
+        const total = Number(s.coursework) + Number(s.participation) + Number(s.exams);
+        const doneCount = (s.completedLessons || []).length;
+        return `
+          <tr>
+            <td class="border border-slate-400 p-2 text-center">${i + 1}</td>
+            <td class="border border-slate-400 p-2 font-bold">${s.name}</td>
+            <td class="border border-slate-400 p-2 text-center">${s.className}</td>
+            <td class="border border-slate-400 p-2 text-center">${doneCount}/37</td>
+            <td class="border border-slate-400 p-2 text-center">${s.coursework}</td>
+            <td class="border border-slate-400 p-2 text-center">${s.participation}</td>
+            <td class="border border-slate-400 p-2 text-center">${s.exams}</td>
+            <td class="border border-slate-400 p-2 text-center font-black">${total}</td>
+            <td class="border border-slate-400 p-2 text-center">${calculateGradeLabel(total)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      printArea.innerHTML = `
+        <div dir="rtl" class="p-4 font-sans text-slate-900">
+          <div class="flex justify-between items-center border-b-2 border-emerald-800 pb-3 mb-4 text-xs font-bold">
+            <div>
+              <div>المملكة العربية السعودية - وزارة التعليم</div>
+              <div>إدارة التعليم بمنطقة الرياض - ثانوية الجيل التعليمية</div>
+            </div>
+            <div class="text-center">
+              <h1 class="text-base font-black text-emerald-900">كشف رصد درجات مقرر التاريخ (أعمال السنة والمشاركة والاختبارات)</h1>
+              <div>نظام المسارات • 6 وحدات دراسية</div>
+            </div>
+            <div class="text-left">
+              <div>المعلم: أستاذ عثمان بريمة بشير</div>
+              <div>التاريخ: ${new Date().toLocaleDateString('ar-SA')}</div>
+            </div>
+          </div>
+
+          <table class="w-full border-collapse border border-slate-400 text-xs">
+            <thead>
+              <tr class="bg-emerald-900 text-white">
+                <th class="border border-slate-400 p-2">م</th>
+                <th class="border border-slate-400 p-2">اسم الطالب</th>
+                <th class="border border-slate-400 p-2">الفصل</th>
+                <th class="border border-slate-400 p-2">الدروس</th>
+                <th class="border border-slate-400 p-2">أعمال السنة (20)</th>
+                <th class="border border-slate-400 p-2">المشاركة (20)</th>
+                <th class="border border-slate-400 p-2">الاختبارات (60)</th>
+                <th class="border border-slate-400 p-2">المجموع (100)</th>
+                <th class="border border-slate-400 p-2">التقدير</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+
+      printArea.classList.remove('hidden');
+      window.print();
+      printArea.classList.add('hidden');
+    }
+
+    // Expose functions to global window scope for inline HTML event handlers
+    window.switchTab = switchTab;
+    window.returnToCurrentLesson = returnToCurrentLesson;
+    window.setLearningTrack = setLearningTrack;
+    window.toggleFontComfort = toggleFontComfort;
+    window.toggleHighContrast = toggleHighContrast;
+    window.changeQBankUnit = changeQBankUnit;
+    window.setBloomFilter = setBloomFilter;
+    window.jumpToQuestion = jumpToQuestion;
+    window.stepQuestion = stepQuestion;
+    window.toggleFlagQuestion = toggleFlagQuestion;
+    window.revealQuestionHint = revealQuestionHint;
+    window.answerBankQuestion = answerBankQuestion;
+    window.selectUnit = selectUnit;
+    window.renderLessonViewer = renderLessonViewer;
+    window.switchLessonSubTab = switchLessonSubTab;
+    window.submitLessonQuiz = submitLessonQuiz;
+    window.openFinalAssessment = openFinalAssessment;
+    window.submitFinalExam = submitFinalExam;
+    window.handleStudentLogin = handleStudentLogin;
+    window.logoutStudent = logoutStudent;
+    window.handleTeacherLogin = handleTeacherLogin;
+    window.lockTeacherPanel = lockTeacherPanel;
+    window.changeTeacherPin = changeTeacherPin;
+    window.addSingleStudent = addSingleStudent;
+    window.addBulkStudents = addBulkStudents;
+    window.updateStudentField = updateStudentField;
+    window.deleteStudent = deleteStudent;
+    window.renderTeacherTable = renderTeacherTable;
+    window.loadDemoData = loadDemoData;
+    window.confirmClearAllData = confirmClearAllData;
+    window.exportDataJSON = exportDataJSON;
+    window.exportDataCSV = exportDataCSV;
+    window.importDataJSON = importDataJSON;
+    window.openCertificateForStudent = openCertificateForStudent;
+    window.updateCertificatePreview = updateCertificatePreview;
+    window.printCertificate = printCertificate;
+    window.printStudentReport = printStudentReport;
+    window.printClassReport = printClassReport;
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
